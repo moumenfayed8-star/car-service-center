@@ -555,17 +555,40 @@ function updateWA(parts, labor, disc, vat, total) {
   const notes = document.getElementById('notes').value || '';
   const now = new Date().toLocaleDateString('ar-EG');
 
-  let itemsText = items.map(it => `  • ${it.name} × ${it.qty} = ${(it.price*it.qty).toLocaleString()} ج.م`).join('\n');
-  let msg = `السلام عليكم ورحمة الله، أستاذ/${name} 🤝\n\n`;
-  msg += `📋 فاتورة صيانة ${car}${plate ? ' (لوحة: '+plate+')' : ''}\n`;
-  msg += `📅 تاريخ: ${now}\n\n`;
-  msg += `🔧 تفاصيل الخدمات:\n${itemsText || '  (لا يوجد أصناف بعد)'}\n\n`;
-  if(labor > 0) msg += `⚙️ أجور المُصنعية: ${labor.toLocaleString()} ج.م\n`;
-  if(disc > 0) msg += `🎁 خصم: - ${disc.toLocaleString()} ج.م\n`;
-  if(vat > 0) msg += `📊 ضريبة القيمة المضافة (14%): ${vat.toLocaleString()} ج.م\n`;
-  msg += `\n💰 الإجمالي المستحق: *${total.toLocaleString()} جنيه مصري*\n`;
-  if(notes) msg += `\n📝 ملاحظات: ${notes}\n`;
-  msg += `\nشكراً لثقتكم في مركز الفايد لصيانة السيارات 🚗✨`;
+  const sep1 = '==================';
+  const sep2 = '------------------';
+  let msg = '🔧 *مركز الفايد لصيانة السيارات*\n';
+  msg += sep1 + '\n\n';
+  msg += 'السلام عليكم ورحمة الله وبركاته\n';
+  msg += 'استاذ / *' + name + '* \n\n';
+  msg += sep2 + '\n';
+  msg += '🚗 *بيانات السيارة*\n';
+  msg += sep2 + '\n';
+  msg += 'النوع  : ' + car + '\n';
+  if(plate) msg += 'اللوحة : ' + plate + '\n';
+  msg += 'التاريخ: ' + now + '\n\n';
+  msg += sep2 + '\n';
+  msg += '🛠 *تفاصيل الخدمات*\n';
+  msg += sep2 + '\n';
+  if(items.length > 0) {
+    items.forEach(function(it, i) {
+      msg += (i+1) + '. ' + it.name + '\n';
+      msg += '   ' + it.qty + ' x ' + it.price.toLocaleString() + ' = *' + (it.price*it.qty).toLocaleString() + ' ج.م*\n';
+    });
+  } else { msg += 'لا يوجد اصناف بعد\n'; }
+  msg += '\n' + sep2 + '\n';
+  msg += '💵 *الحساب التفصيلي*\n';
+  msg += sep2 + '\n';
+  var partsOnly = items.reduce(function(s,it){return s+it.price*it.qty;},0);
+  if(partsOnly > 0) msg += 'قطع الغيار : ' + partsOnly.toLocaleString() + ' ج.م\n';
+  if(labor > 0)     msg += 'المصنعية   : ' + labor.toLocaleString() + ' ج.م\n';
+  if(disc > 0)      msg += 'الخصم      : - ' + disc.toLocaleString() + ' ج.م\n';
+  if(vat > 0)       msg += 'ضريبة 14%  : ' + vat.toLocaleString() + ' ج.م\n';
+  msg += sep1 + '\n';
+  msg += '💰 *الاجمالي: ' + total.toLocaleString() + ' جنيه مصري*\n';
+  msg += sep1 + '\n';
+  if(notes) msg += '\n📝 ملاحظات: ' + notes + '\n';
+  msg += '\nشكراً لثقتكم في مركز الفايد 🙏';
   document.getElementById('wa-preview').textContent = msg;
 }
 
@@ -624,18 +647,14 @@ async function saveInvoice() {
   }
 
   try {
-    // Google Apps Script يحتاج FormData بدل JSON لتجنب مشكلة CORS
-    const formData = new FormData();
-    formData.append('payload', JSON.stringify({ action: 'addInvoice', data: invoice }));
-
-    await fetch(SHEET_URL, {
-      method: 'POST',
-      mode: 'no-cors',   // مهم جداً - يتجنب CORS error
-      body: formData
+    // نبعت البيانات عن طريق GET + URL params لتجنب CORS تماماً
+    const params = new URLSearchParams({
+      action: 'addInvoice',
+      data: JSON.stringify(invoice)
     });
-
-    // no-cors مش بيرجع response، فنفترض النجاح بعد 1.5 ثانية
-    await new Promise(r => setTimeout(r, 1500));
+    const img = new Image();
+    img.src = SHEET_URL + '?' + params.toString();
+    await new Promise(r => setTimeout(r, 2000));
     btn.style.display = 'inline';
     spin.style.display = 'none';
     status.innerHTML = '<div class="alert alert-green">✅ تم إرسال الفاتورة لـ Google Sheets بنجاح!</div>';
@@ -643,7 +662,7 @@ async function saveInvoice() {
   } catch(e) {
     btn.style.display = 'inline';
     spin.style.display = 'none';
-    status.innerHTML = '<div class="alert alert-red">❌ خطأ في الاتصال بـ Google Sheets: ' + e.message + '</div>';
+    status.innerHTML = '<div class="alert alert-red">❌ خطأ: ' + e.message + '</div>';
   }
 }
 
@@ -740,7 +759,7 @@ function sendWA(phone, id) {
   msg += `\n\n💰 الإجمالي: *${inv.total.toLocaleString()} جنيه مصري*`;
   if(inv.notes) msg += `\n📝 ${inv.notes}`;
   msg += '\n\nشكراً لثقتكم في مركز الفايد 🚗✨';
-  const url = `https://wa.me/2${phone.replace(/^0/,'')}?text=${encodeURIComponent(msg)}`;
+  const cleanPhone = phone.replace(/^0+/, '').replace(/^2/, ''); const url = `https://wa.me/20${cleanPhone}?text=${encodeURIComponent(msg)}`;
   window.open(url, '_blank');
 }
 
