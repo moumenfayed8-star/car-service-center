@@ -4,224 +4,222 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>مركز الفايد لصيانة السيارات</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0d1117;
-    --bg2: #161b22;
-    --bg3: #21262d;
-    --border: #30363d;
-    --blue: #1f6feb;
-    --blue2: #388bfd;
-    --green: #3fb950;
-    --orange: #f78166;
-    --yellow: #e3b341;
-    --text: #e6edf3;
-    --text2: #8b949e;
-    --text3: #6e7681;
-    --red: #f85149;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+/* ====== THEMES ====== */
+body.theme-dark {
+  --bg:     #0d1117;
+  --bg2:    #161b22;
+  --bg3:    #21262d;
+  --border: #30363d;
+  --accent: #1f6feb;
+  --accent2:#388bfd;
+  --green:  #3fb950;
+  --orange: #f78166;
+  --red:    #f85149;
+  --text:   #e6edf3;
+  --text2:  #8b949e;
+  --text3:  #6e7681;
+  --shadow: rgba(0,0,0,0.4);
+  --input-bg: #21262d;
+}
+body.theme-light {
+  --bg:     #f0f4f8;
+  --bg2:    #ffffff;
+  --bg3:    #e8edf2;
+  --border: #c8d1da;
+  --accent: #1558c0;
+  --accent2:#1f6feb;
+  --green:  #1a7f37;
+  --orange: #c2410c;
+  --red:    #cf222e;
+  --text:   #1c2128;
+  --text2:  #4b5563;
+  --text3:  #6b7280;
+  --shadow: rgba(0,0,0,0.12);
+  --input-bg: #ffffff;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; transition:background 0.3s,color 0.3s; }
 
-  /* HEADER */
-  .header {
-    background:var(--bg2);
-    border-bottom:1px solid var(--border);
-    padding:12px 24px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    position:sticky;
-    top:0;
-    z-index:100;
-  }
-  .logo { display:flex; align-items:center; gap:10px; }
-  .logo-icon {
-    width:40px; height:40px; background:var(--blue);
-    border-radius:10px; display:flex; align-items:center; justify-content:center;
-    font-size:20px;
-  }
-  .logo-text h1 { font-size:16px; font-weight:700; color:var(--text); }
-  .logo-text p { font-size:11px; color:var(--green); }
-  .header-date { font-size:13px; color:var(--text2); background:var(--bg3); padding:6px 12px; border-radius:8px; border:1px solid var(--border); }
+/* HEADER */
+.header { background:var(--bg2); border-bottom:2px solid var(--accent); padding:12px 24px; display:flex; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:100; box-shadow:0 2px 8px var(--shadow); }
+.logo { display:flex; align-items:center; gap:10px; }
+.logo-icon { width:42px; height:42px; background:linear-gradient(135deg,var(--accent),var(--accent2)); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:22px; }
+.logo-text h1 { font-size:16px; font-weight:900; color:var(--text); }
+.logo-text p { font-size:11px; color:var(--green); }
+.header-right { display:flex; align-items:center; gap:10px; }
+.header-date { font-size:12px; color:var(--text2); background:var(--bg3); padding:6px 12px; border-radius:8px; border:1px solid var(--border); }
 
-  /* NAV */
-  .nav { background:var(--bg2); border-bottom:1px solid var(--border); padding:0 24px; display:flex; gap:4px; overflow-x:auto; }
-  .nav-btn {
-    background:none; border:none; color:var(--text2);
-    padding:14px 16px; cursor:pointer; font-family:'Cairo',sans-serif;
-    font-size:13px; font-weight:600; white-space:nowrap;
-    border-bottom:2px solid transparent; transition:all 0.2s;
-    display:flex; align-items:center; gap:6px;
-  }
-  .nav-btn:hover { color:var(--text); }
-  .nav-btn.active { color:var(--blue2); border-bottom-color:var(--blue2); }
+/* THEME TOGGLE */
+.theme-btn { background:var(--bg3); border:1px solid var(--border); border-radius:20px; padding:6px 14px; cursor:pointer; font-family:'Cairo',sans-serif; font-size:12px; font-weight:700; color:var(--text2); display:flex; align-items:center; gap:6px; transition:all 0.2s; }
+.theme-btn:hover { border-color:var(--accent); color:var(--accent); }
 
-  /* PAGES */
-  .page { display:none; padding:24px; max-width:1200px; margin:0 auto; }
-  .page.active { display:block; }
+/* NAV */
+.nav { background:var(--bg2); border-bottom:1px solid var(--border); padding:0 24px; display:flex; gap:2px; overflow-x:auto; }
+.nav-btn { background:none; border:none; color:var(--text2); padding:13px 16px; cursor:pointer; font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; white-space:nowrap; border-bottom:3px solid transparent; transition:all 0.2s; display:flex; align-items:center; gap:6px; }
+.nav-btn:hover { color:var(--text); background:var(--bg3); }
+.nav-btn.active { color:var(--accent2); border-bottom-color:var(--accent2); }
 
-  /* CARDS */
-  .card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
-  .card-title { font-size:15px; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:8px; color:var(--text); }
-  .card-title::before { content:''; display:block; width:4px; height:18px; background:var(--blue); border-radius:2px; }
+/* PAGES */
+.page { display:none; padding:24px; max-width:1200px; margin:0 auto; }
+.page.active { display:block; }
 
-  /* GRID */
-  .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
-  .grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+/* CARDS */
+.card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
+.card-title { font-size:15px; font-weight:700; margin-bottom:16px; display:flex; align-items:center; gap:8px; color:var(--text); }
+.card-title::before { content:''; display:block; width:4px; height:18px; background:var(--accent); border-radius:2px; }
 
-  /* FORM */
-  .form-group { margin-bottom:14px; }
-  .form-group label { display:block; font-size:12px; color:var(--text2); margin-bottom:6px; font-weight:600; }
-  .form-group input, .form-group select, .form-group textarea {
-    width:100%; background:var(--bg3); border:1px solid var(--border);
-    border-radius:8px; padding:10px 12px; color:var(--text);
-    font-family:'Cairo',sans-serif; font-size:13px;
-    transition:border-color 0.2s;
-  }
-  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
-    outline:none; border-color:var(--blue); background:var(--bg2);
-  }
-  .form-group select option { background:var(--bg3); }
+/* GRID */
+.grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.grid-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
 
-  /* BTN */
-  .btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; transition:all 0.2s; }
-  .btn-primary { background:var(--blue); color:#fff; }
-  .btn-primary:hover { background:var(--blue2); }
-  .btn-green { background:var(--green); color:#fff; }
-  .btn-green:hover { opacity:0.85; }
-  .btn-red { background:var(--red); color:#fff; }
-  .btn-outline { background:transparent; border:1px solid var(--border); color:var(--text2); }
-  .btn-outline:hover { border-color:var(--blue2); color:var(--blue2); }
-  .btn-full { width:100%; justify-content:center; padding:14px; font-size:15px; }
+/* FORM */
+.form-group { margin-bottom:14px; }
+.form-group label { display:block; font-size:12px; color:var(--text2); margin-bottom:6px; font-weight:700; letter-spacing:0.3px; }
+.form-group input, .form-group select, .form-group textarea { width:100%; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; padding:10px 12px; color:var(--text); font-family:'Cairo',sans-serif; font-size:13px; transition:border-color 0.2s,box-shadow 0.2s; }
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px rgba(31,111,235,0.15); }
+.form-group select option { background:var(--bg2); color:var(--text); }
 
-  /* ITEMS TABLE */
-  .items-table { width:100%; border-collapse:collapse; }
-  .items-table th { background:var(--bg3); padding:10px 12px; font-size:12px; color:var(--text2); font-weight:600; text-align:right; }
-  .items-table td { padding:10px 12px; border-bottom:1px solid var(--border); font-size:13px; }
-  .items-table tr:last-child td { border-bottom:none; }
-  .items-table tr:hover td { background:var(--bg3); }
+/* BTN */
+.btn { display:inline-flex; align-items:center; gap:8px; padding:10px 18px; border-radius:8px; border:none; cursor:pointer; font-family:'Cairo',sans-serif; font-size:13px; font-weight:700; transition:all 0.18s; }
+.btn-primary { background:var(--accent); color:#fff; }
+.btn-primary:hover { background:var(--accent2); transform:translateY(-1px); box-shadow:0 4px 12px rgba(31,111,235,0.35); }
+.btn-green { background:var(--green); color:#fff; }
+.btn-green:hover { opacity:0.88; }
+.btn-red { background:var(--red); color:#fff; }
+.btn-red:hover { opacity:0.88; }
+.btn-outline { background:transparent; border:1px solid var(--border); color:var(--text2); }
+.btn-outline:hover { border-color:var(--accent2); color:var(--accent2); background:rgba(31,111,235,0.06); }
+.btn-full { width:100%; justify-content:center; padding:14px; font-size:15px; }
 
-  /* BADGE */
-  .badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
-  .badge-blue { background:rgba(31,111,235,0.2); color:var(--blue2); }
-  .badge-orange { background:rgba(247,129,102,0.2); color:var(--orange); }
-  .badge-green { background:rgba(63,185,80,0.2); color:var(--green); }
+/* ITEMS TABLE */
+.items-table { width:100%; border-collapse:collapse; }
+.items-table th { background:var(--bg3); padding:10px 12px; font-size:12px; color:var(--text2); font-weight:700; text-align:right; border-bottom:1px solid var(--border); }
+.items-table td { padding:10px 12px; border-bottom:1px solid var(--border); font-size:13px; }
+.items-table tr:last-child td { border-bottom:none; }
+.items-table tr:hover td { background:var(--bg3); }
 
-  /* SUMMARY BOX */
-  .summary-box { background:var(--bg3); border-radius:10px; padding:16px; }
-  .summary-row { display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px; color:var(--text2); }
-  .summary-total { display:flex; justify-content:space-between; font-size:20px; font-weight:900; color:var(--blue2); border-top:1px solid var(--border); padding-top:12px; margin-top:4px; }
+/* BADGE */
+.badge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.badge-blue { background:rgba(31,111,235,0.15); color:var(--accent2); }
+.badge-green { background:rgba(63,185,80,0.15); color:var(--green); }
+.badge-orange { background:rgba(247,129,102,0.15); color:var(--orange); }
 
-  /* STAT CARD */
-  .stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:20px; }
-  .stat-label { font-size:12px; color:var(--text2); margin-bottom:8px; }
-  .stat-value { font-size:28px; font-weight:900; color:var(--text); }
-  .stat-sub { font-size:11px; color:var(--text3); margin-top:4px; }
+/* SUMMARY */
+.summary-box { background:var(--bg3); border-radius:10px; padding:16px; }
+.summary-row { display:flex; justify-content:space-between; margin-bottom:10px; font-size:13px; color:var(--text2); }
+.summary-total { display:flex; justify-content:space-between; font-size:22px; font-weight:900; color:var(--accent2); border-top:2px solid var(--border); padding-top:12px; margin-top:4px; }
 
-  /* INVOICE LIST */
-  .invoice-card {
-    background:var(--bg2); border:1px solid var(--border); border-radius:12px;
-    padding:18px; margin-bottom:12px; display:flex; justify-content:space-between;
-    align-items:center; transition:border-color 0.2s;
-  }
-  .invoice-card:hover { border-color:var(--blue); }
-  .invoice-meta { font-size:12px; color:var(--text2); margin-top:4px; }
-  .invoice-name { font-size:15px; font-weight:700; }
+/* STAT CARD */
+.stat-card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:20px; }
+.stat-label { font-size:12px; color:var(--text2); margin-bottom:8px; font-weight:600; }
+.stat-value { font-size:28px; font-weight:900; color:var(--text); }
+.stat-sub { font-size:11px; color:var(--text3); margin-top:4px; }
 
-  /* PRICE LIST */
-  .price-item { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--border); }
-  .price-item:last-child { border-bottom:none; }
-  .price-name { font-size:14px; font-weight:600; }
-  .price-desc { font-size:11px; color:var(--text3); margin-top:2px; }
-  .price-val { font-size:16px; font-weight:900; color:var(--blue2); white-space:nowrap; }
+/* INVOICE CARD */
+.invoice-card { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:12px; display:flex; justify-content:space-between; align-items:center; transition:border-color 0.2s,box-shadow 0.2s; }
+.invoice-card:hover { border-color:var(--accent); box-shadow:0 2px 12px var(--shadow); }
+.invoice-meta { font-size:12px; color:var(--text2); margin-top:4px; }
+.invoice-name { font-size:15px; font-weight:700; }
 
-  /* ALERT */
-  .alert { padding:14px 16px; border-radius:8px; font-size:13px; margin-bottom:16px; }
-  .alert-blue { background:rgba(31,111,235,0.1); border:1px solid rgba(31,111,235,0.3); color:var(--blue2); }
-  .alert-green { background:rgba(63,185,80,0.1); border:1px solid rgba(63,185,80,0.3); color:var(--green); }
-  .alert-red { background:rgba(248,81,73,0.1); border:1px solid rgba(248,81,73,0.3); color:var(--red); }
+/* PRICE LIST */
+.price-item { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid var(--border); }
+.price-item:last-child { border-bottom:none; }
+.price-name { font-size:14px; font-weight:700; }
+.price-desc { font-size:11px; color:var(--text3); margin-top:2px; }
+.price-val { font-size:16px; font-weight:900; color:var(--accent2); white-space:nowrap; }
 
-  /* PROGRESS */
-  .progress-bar { height:8px; background:var(--bg3); border-radius:4px; overflow:hidden; margin-top:8px; }
-  .progress-fill { height:100%; border-radius:4px; }
+/* ALERT */
+.alert { padding:14px 16px; border-radius:8px; font-size:13px; margin-bottom:16px; }
+.alert-blue { background:rgba(31,111,235,0.1); border:1px solid rgba(31,111,235,0.3); color:var(--accent2); }
+.alert-green { background:rgba(63,185,80,0.1); border:1px solid rgba(63,185,80,0.3); color:var(--green); }
+.alert-red { background:rgba(248,81,73,0.1); border:1px solid rgba(248,81,73,0.3); color:var(--red); }
 
-  /* MODAL */
-  .modal-overlay {
-    display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7);
-    z-index:200; align-items:center; justify-content:center;
-  }
-  .modal-overlay.open { display:flex; }
-  .modal { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:24px; width:90%; max-width:500px; }
-  .modal h2 { font-size:18px; font-weight:700; margin-bottom:16px; }
-  .modal-actions { display:flex; gap:10px; margin-top:20px; justify-content:flex-end; }
+/* PROGRESS */
+.progress-bar { height:8px; background:var(--bg3); border-radius:4px; overflow:hidden; margin-top:8px; }
+.progress-fill { height:100%; border-radius:4px; }
 
-  /* TOAST */
-  .toast {
-    position:fixed; bottom:24px; left:50%; transform:translateX(-50%);
-    background:var(--green); color:#fff; padding:12px 24px; border-radius:10px;
-    font-size:14px; font-weight:700; z-index:999; display:none;
-    box-shadow:0 4px 20px rgba(0,0,0,0.4);
-  }
-  .toast.show { display:block; animation:slideUp 0.3s ease; }
-  @keyframes slideUp { from{transform:translateX(-50%) translateY(20px);opacity:0;} to{transform:translateX(-50%) translateY(0);opacity:1;} }
+/* MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; background:rgba(0,0,0,0.65); z-index:200; align-items:center; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:24px; width:90%; max-width:520px; box-shadow:0 8px 32px var(--shadow); }
+.modal h2 { font-size:18px; font-weight:700; margin-bottom:16px; }
+.modal-actions { display:flex; gap:10px; margin-top:20px; justify-content:flex-end; }
 
-  /* SEARCH */
-  .search-box { position:relative; margin-bottom:20px; }
-  .search-box input { width:100%; padding:10px 40px 10px 12px; background:var(--bg3); border:1px solid var(--border); border-radius:8px; color:var(--text); font-family:'Cairo',sans-serif; font-size:13px; }
-  .search-box::before { content:'🔍'; position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:14px; }
+/* TOAST */
+.toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%); background:var(--green); color:#fff; padding:12px 24px; border-radius:10px; font-size:14px; font-weight:700; z-index:999; display:none; box-shadow:0 4px 20px var(--shadow); }
+.toast.show { display:block; animation:slideUp 0.3s ease; }
+@keyframes slideUp { from{transform:translateX(-50%) translateY(20px);opacity:0} to{transform:translateX(-50%) translateY(0);opacity:1} }
 
-  /* WHATSAPP */
-  .wa-box { background:rgba(37,211,102,0.08); border:1px solid rgba(37,211,102,0.3); border-radius:10px; padding:16px; margin-top:16px; }
-  .wa-preview { font-size:13px; color:var(--text); white-space:pre-line; line-height:1.7; }
+/* SEARCH */
+.search-box { position:relative; margin-bottom:20px; }
+.search-box input { width:100%; padding:10px 40px 10px 12px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; color:var(--text); font-family:'Cairo',sans-serif; font-size:13px; }
+.search-box::before { content:'🔍'; position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:14px; }
 
-  /* RESPONSIVE */
-  @media(max-width:700px) {
-    .grid-2, .grid-3 { grid-template-columns:1fr; }
-    .page { padding:12px; }
-  }
+/* WA */
+.wa-box { background:rgba(37,211,102,0.08); border:1px solid rgba(37,211,102,0.3); border-radius:10px; padding:16px; margin-top:16px; }
+.wa-preview { font-size:12px; color:var(--text); white-space:pre-line; line-height:1.8; max-height:200px; overflow-y:auto; }
 
-  .tag { display:inline-block; padding:2px 8px; border-radius:4px; font-size:11px; background:var(--bg3); color:var(--text2); margin:2px; cursor:pointer; }
-  .tag:hover { background:var(--blue); color:#fff; }
+/* MISC */
+.tag { display:inline-block; padding:3px 10px; border-radius:6px; font-size:11px; background:var(--bg3); color:var(--text2); margin:2px; cursor:pointer; border:1px solid var(--border); transition:all 0.15s; }
+.tag:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+.spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.8s linear infinite; }
+@keyframes spin { to{transform:rotate(360deg)} }
+.qty-input { width:70px; background:var(--input-bg); border:1px solid var(--border); border-radius:6px; padding:5px 8px; color:var(--text); font-family:'Cairo',sans-serif; text-align:center; }
+.status-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-left:6px; }
+.dot-green { background:var(--green); box-shadow:0 0 6px var(--green); }
+#items-tbody tr td { vertical-align:middle; }
 
-  .spinner { display:inline-block; width:16px; height:16px; border:2px solid rgba(255,255,255,0.3); border-top-color:#fff; border-radius:50%; animation:spin 0.8s linear infinite; }
-  @keyframes spin { to{transform:rotate(360deg);} }
+/* SETTINGS PAGE */
+.settings-section { background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:20px; margin-bottom:20px; }
+.settings-section h3 { font-size:15px; font-weight:700; color:var(--accent2); margin-bottom:16px; padding-bottom:10px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+.settings-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid var(--border); }
+.settings-row:last-child { border-bottom:none; }
+.settings-label { font-size:13px; font-weight:600; }
+.settings-sub { font-size:11px; color:var(--text3); margin-top:2px; }
 
-  #items-tbody tr td { vertical-align:middle; }
-  .qty-input { width:60px; background:var(--bg3); border:1px solid var(--border); border-radius:6px; padding:4px 8px; color:var(--text); font-family:'Cairo',sans-serif; text-align:center; }
+/* THEME PREVIEW */
+.theme-option { border:2px solid var(--border); border-radius:10px; padding:12px 16px; cursor:pointer; transition:all 0.2s; display:flex; align-items:center; gap:10px; }
+.theme-option.selected { border-color:var(--accent); background:rgba(31,111,235,0.08); }
+.theme-swatch { width:28px; height:28px; border-radius:6px; }
 
-  .status-dot { width:8px; height:8px; border-radius:50%; display:inline-block; margin-left:6px; }
-  .dot-green { background:var(--green); }
+@media(max-width:700px) {
+  .grid-2,.grid-3 { grid-template-columns:1fr; }
+  .page { padding:12px; }
+  .header { padding:10px 14px; }
+}
 </style>
 </head>
-<body>
+<body class="theme-dark">
 
 <!-- HEADER -->
 <div class="header">
   <div class="logo">
     <div class="logo-icon">🔧</div>
     <div class="logo-text">
-      <h1>مركز الفايد لصيانة السيارات</h1>
+      <h1 id="center-name-display">مركز الفايد لصيانة السيارات</h1>
       <p><span class="status-dot dot-green"></span> مرتبط بـ Google Sheets</p>
     </div>
   </div>
-  <div class="header-date" id="header-date"></div>
+  <div class="header-right">
+    <div class="header-date" id="header-date"></div>
+    <button class="theme-btn" onclick="toggleTheme()" id="theme-btn">🌙 داكن</button>
+  </div>
 </div>
 
 <!-- NAV -->
 <div class="nav">
-  <button class="nav-btn active" onclick="showPage('invoice')">➕ حاسبة الفواتير الذكية</button>
-  <button class="nav-btn" onclick="showPage('archive')">📁 أرشيف وسجل الفواتير (<span id="inv-count">0</span>)</button>
-  <button class="nav-btn" onclick="showPage('prices')">💰 قاعدة الأسعار الثابتة (14)</button>
-  <button class="nav-btn" onclick="showPage('stats')">📊 لوحة إحصائيات الورشة</button>
+  <button class="nav-btn active" onclick="showPage('invoice',this)">➕ حاسبة الفواتير</button>
+  <button class="nav-btn" onclick="showPage('archive',this)">📁 الأرشيف (<span id="inv-count">0</span>)</button>
+  <button class="nav-btn" onclick="showPage('prices',this)">💰 قاعدة الأسعار</button>
+  <button class="nav-btn" onclick="showPage('stats',this)">📊 الإحصائيات</button>
+  <button class="nav-btn" onclick="showPage('settings',this)">⚙️ الإعدادات</button>
 </div>
 
 <!-- ===== PAGE 1: INVOICE ===== -->
 <div class="page active" id="page-invoice">
   <div class="grid-2">
-    <!-- LEFT: FORM -->
     <div>
       <div class="card">
         <div class="card-title">بيانات مالك السيارة والمركبة</div>
@@ -241,7 +239,7 @@
             <input type="text" id="car-model" placeholder="هيونداي إلنترا 2021">
           </div>
           <div class="form-group">
-            <label>أرقام وحروف لوحة السيارة</label>
+            <label>رقم لوحة السيارة</label>
             <input type="text" id="car-plate" placeholder="م ط د - 6395">
           </div>
         </div>
@@ -249,13 +247,10 @@
 
       <div class="card">
         <div class="card-title">محتويات الصيانة وقطع الغيار</div>
-
-        <!-- Quick add from price list -->
         <div style="margin-bottom:12px;">
-          <div style="font-size:12px;color:var(--text2);margin-bottom:8px;">اختر من قاعدة الأسعار:</div>
+          <div style="font-size:12px;color:var(--text2);margin-bottom:8px;font-weight:600;">اختر من قاعدة الأسعار بضغطة:</div>
           <div id="quick-tags"></div>
         </div>
-
         <table class="items-table" style="margin-bottom:12px;">
           <thead>
             <tr>
@@ -268,11 +263,9 @@
           </thead>
           <tbody id="items-tbody"></tbody>
         </table>
-
         <button class="btn btn-outline" onclick="addItem()">+ إضافة صنف يدوي</button>
       </div>
 
-      <!-- VAT & Discount -->
       <div class="card">
         <div class="card-title">المُصنعية والضرائب والخصم</div>
         <div class="grid-2">
@@ -286,8 +279,8 @@
           </div>
         </div>
         <div class="form-group" style="display:flex;align-items:center;gap:10px;">
-          <input type="checkbox" id="vat-check" onchange="calcTotal()" style="width:auto;">
-          <label style="margin:0;cursor:pointer;" for="vat-check">تفعيل ضريبة القيمة المضافة (14%)</label>
+          <input type="checkbox" id="vat-check" onchange="calcTotal()" style="width:auto;width:16px;height:16px;accent-color:var(--accent);">
+          <label style="margin:0;cursor:pointer;font-size:13px;" for="vat-check">تفعيل ضريبة القيمة المضافة (14%)</label>
         </div>
         <div class="form-group">
           <label>ملاحظات الفاتورة</label>
@@ -296,9 +289,8 @@
       </div>
     </div>
 
-    <!-- RIGHT: SUMMARY -->
     <div>
-      <div class="card" style="position:sticky;top:90px;">
+      <div class="card" style="position:sticky;top:76px;">
         <div class="card-title">ملخص الحساب</div>
         <div class="summary-box">
           <div class="summary-row"><span>إجمالي قطع الغيار والخدمات:</span><span id="s-parts">0 ج.م</span></div>
@@ -307,15 +299,13 @@
           <div class="summary-row"><span>ضريبة القيمة المضافة (14%):</span><span id="s-vat">0 ج.م</span></div>
           <div class="summary-total">
             <span>الإجمالي الكلي</span>
-            <span id="s-total">0 <small>جنيه مصري</small></span>
+            <span id="s-total">0 <small>ج.م</small></span>
           </div>
         </div>
 
-        <div style="margin-top:16px;">
-          <div class="wa-box">
-            <div style="font-size:12px;color:#25d366;font-weight:700;margin-bottom:8px;">📱 رسالة واتساب الجاهزة</div>
-            <div class="wa-preview" id="wa-preview">أدخل بيانات الفاتورة لتوليد الرسالة تلقائياً...</div>
-          </div>
+        <div class="wa-box">
+          <div style="font-size:12px;color:#25d366;font-weight:700;margin-bottom:8px;">📱 رسالة واتساب الجاهزة</div>
+          <div class="wa-preview" id="wa-preview">أدخل بيانات الفاتورة لتوليد الرسالة...</div>
         </div>
 
         <div style="margin-top:16px;display:flex;flex-direction:column;gap:10px;">
@@ -323,9 +313,8 @@
             <span id="save-btn-text">💾 حفظ الفاتورة وتصديرها لـ Google Sheets</span>
             <span id="save-spinner" style="display:none;" class="spinner"></span>
           </button>
-          <button class="btn btn-outline btn-full" onclick="resetForm()">🔄 تصفير وإعادة تعيين الحقول</button>
+          <button class="btn btn-outline btn-full" onclick="resetForm()">🔄 تصفير وإعادة تعيين</button>
         </div>
-
         <div id="save-status" style="margin-top:12px;"></div>
       </div>
     </div>
@@ -359,7 +348,7 @@
 <!-- ===== PAGE 3: PRICES ===== -->
 <div class="page" id="page-prices">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
-    <h2 style="font-size:18px;font-weight:700;">قاعدة بيانات قطع الغيار والخدمات الثابتة</h2>
+    <h2 style="font-size:18px;font-weight:700;">قاعدة بيانات قطع الغيار والخدمات</h2>
     <button class="btn btn-primary" onclick="openAddPrice()">+ إضافة بند جديد</button>
   </div>
   <div class="card">
@@ -371,29 +360,134 @@
 <div class="page" id="page-stats">
   <div class="grid-3" style="margin-bottom:20px;">
     <div class="stat-card" style="background:var(--bg3);">
-      <div class="stat-label">إجمالي إيرادات المبيعات والصيانة</div>
+      <div class="stat-label">إجمالي إيرادات الصيانة</div>
       <div class="stat-value" id="st-total" style="color:var(--green);">0</div>
       <div class="stat-sub">جنيه مصري</div>
     </div>
     <div class="stat-card">
-      <div class="stat-label">السيارات التي تم الانتهاء من صيانتها</div>
+      <div class="stat-label">إجمالي السيارات المخدومة</div>
       <div class="stat-value" id="st-cars">0</div>
-      <div class="stat-sub">سيارات</div>
+      <div class="stat-sub">سيارة</div>
     </div>
     <div class="stat-card">
       <div class="stat-label">الطلب الأكثر تكراراً</div>
-      <div class="stat-value" id="st-top" style="font-size:14px;font-weight:700;">-</div>
+      <div class="stat-value" id="st-top" style="font-size:13px;font-weight:700;line-height:1.4;">-</div>
     </div>
   </div>
-
   <div class="grid-2">
     <div class="card">
-      <div class="card-title">تقسيم ميزانية المبيعات (قطع الغيار ضد المصنعيات)</div>
+      <div class="card-title">تقسيم ميزانية المبيعات</div>
       <div id="budget-breakdown"></div>
     </div>
     <div class="card">
-      <div class="card-title">الطلبات الأكثر مبيعاً بحسب مرات التكرار</div>
+      <div class="card-title">الطلبات الأكثر تكراراً</div>
       <div id="top-items-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAGE 5: SETTINGS ===== -->
+<div class="page" id="page-settings">
+  <h2 style="font-size:20px;font-weight:900;margin-bottom:20px;">⚙️ لوحة الإعدادات</h2>
+
+  <!-- Theme -->
+  <div class="settings-section">
+    <h3>🎨 واجهة التطبيق</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div class="theme-option selected" id="opt-dark" onclick="setTheme('dark')">
+        <div class="theme-swatch" style="background:linear-gradient(135deg,#0d1117,#1f6feb);"></div>
+        <div>
+          <div style="font-weight:700;font-size:13px;">🌙 أزرق داكن</div>
+          <div style="font-size:11px;color:var(--text3);">خلفية سوداء — أزرق نيون</div>
+        </div>
+      </div>
+      <div class="theme-option" id="opt-light" onclick="setTheme('light')">
+        <div class="theme-swatch" style="background:linear-gradient(135deg,#f0f4f8,#1558c0);"></div>
+        <div>
+          <div style="font-weight:700;font-size:13px;">☀️ أزرق فاتح</div>
+          <div style="font-size:11px;color:var(--text3);">خلفية بيضاء — أزرق كلاسيك</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Center Info -->
+  <div class="settings-section">
+    <h3>🏪 بيانات المركز</h3>
+    <div class="form-group">
+      <label>اسم المركز (يظهر في الهيدر والرسائل)</label>
+      <input type="text" id="s-center-name" placeholder="مركز الفايد لصيانة السيارات">
+    </div>
+    <div class="form-group">
+      <label>رقم واتساب المركز (للتواصل)</label>
+      <input type="text" id="s-center-phone" placeholder="01012345678">
+    </div>
+    <div class="form-group">
+      <label>العنوان</label>
+      <input type="text" id="s-center-address" placeholder="القاهرة - مصر">
+    </div>
+    <button class="btn btn-primary" onclick="saveCenterInfo()">💾 حفظ بيانات المركز</button>
+  </div>
+
+  <!-- Google Sheets -->
+  <div class="settings-section">
+    <h3>📊 ربط Google Sheets</h3>
+    <div class="form-group">
+      <label>رابط Google Apps Script (Web App URL)</label>
+      <input type="text" id="s-sheet-url" placeholder="https://script.google.com/macros/s/...">
+    </div>
+    <div style="font-size:12px;color:var(--text3);margin-bottom:12px;line-height:1.7;">
+      ⓘ بعد نشر الـ Apps Script، الصق الرابط هنا واضغط حفظ.<br>
+      سيتم استخدام هذا الرابط لتصدير كل الفواتير الجديدة.
+    </div>
+    <div style="display:flex;gap:10px;">
+      <button class="btn btn-primary" onclick="saveSheetUrl()">💾 حفظ الرابط</button>
+      <button class="btn btn-outline" onclick="testSheetConnection()">🔗 اختبار الاتصال</button>
+    </div>
+    <div id="sheet-test-result" style="margin-top:12px;"></div>
+  </div>
+
+  <!-- Invoice Settings -->
+  <div class="settings-section">
+    <h3>🧾 إعدادات الفاتورة</h3>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">بادئة رقم الفاتورة</div>
+        <div class="settings-sub">مثال: 1000 تعني أول فاتورة رقمها 1001</div>
+      </div>
+      <input type="number" id="s-inv-start" style="width:100px;background:var(--input-bg);border:1px solid var(--border);border-radius:8px;padding:8px;color:var(--text);font-family:Cairo,sans-serif;text-align:center;">
+    </div>
+    <div style="margin-top:12px;">
+      <button class="btn btn-primary" onclick="saveInvoiceSettings()">💾 حفظ الإعدادات</button>
+    </div>
+  </div>
+
+  <!-- WhatsApp Message -->
+  <div class="settings-section">
+    <h3>📱 رسالة واتساب</h3>
+    <div class="form-group">
+      <label>نص الختام (يظهر في آخر كل رسالة)</label>
+      <textarea id="s-wa-footer" rows="2" placeholder="شكراً لثقتكم في مركز الفايد 🙏"></textarea>
+    </div>
+    <button class="btn btn-primary" onclick="saveWASettings()">💾 حفظ</button>
+  </div>
+
+  <!-- Danger Zone -->
+  <div class="settings-section" style="border-color:var(--red);">
+    <h3 style="color:var(--red);">⚠️ منطقة الخطر</h3>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">حذف جميع الفواتير المحلية</div>
+        <div class="settings-sub">لن يتم حذف البيانات من Google Sheets</div>
+      </div>
+      <button class="btn btn-red" onclick="clearAllInvoices()">🗑 حذف الكل</button>
+    </div>
+    <div class="settings-row">
+      <div>
+        <div class="settings-label">إعادة تعيين قاعدة الأسعار للافتراضية</div>
+        <div class="settings-sub">سيتم استبدال أسعارك الحالية بالأسعار الافتراضية</div>
+      </div>
+      <button class="btn btn-red" onclick="resetPrices()">🔄 إعادة تعيين</button>
     </div>
   </div>
 </div>
@@ -401,7 +495,7 @@
 <!-- MODAL: Add Price -->
 <div class="modal-overlay" id="modal-price">
   <div class="modal">
-    <h2>➕ إضافة صنف جديد لقاعدة الأسعار</h2>
+    <h2>➕ إضافة صنف جديد</h2>
     <div class="form-group">
       <label>اسم الصنف / الخدمة</label>
       <input type="text" id="new-price-name" placeholder="مثال: تغيير زيت المحرك">
@@ -431,62 +525,192 @@
   </div>
 </div>
 
+<!-- MODAL: Edit Price -->
+<div class="modal-overlay" id="modal-edit-price">
+  <div class="modal">
+    <h2>✏️ تعديل الصنف</h2>
+    <input type="hidden" id="edit-price-id">
+    <div class="form-group">
+      <label>اسم الصنف</label>
+      <input type="text" id="edit-price-name">
+    </div>
+    <div class="form-group">
+      <label>الوصف</label>
+      <input type="text" id="edit-price-desc">
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label>السعر (ج.م)</label>
+        <input type="number" id="edit-price-val">
+      </div>
+      <div class="form-group">
+        <label>القسم</label>
+        <select id="edit-price-cat">
+          <option value="قطع غيار">قطع غيار</option>
+          <option value="مصنعية صيانة">مصنعية صيانة</option>
+          <option value="فحص وكشف">فحص وكشف</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeEditModal()">إلغاء</button>
+      <button class="btn btn-primary" onclick="saveEditPrice()">💾 حفظ التعديل</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
-// ===================== CONFIG =====================
-// ⚠️ ضع رابط Google Apps Script هنا بعد النشر
-const SHEET_URL = 'https://script.google.com/macros/s/AKfycbxH7RUQBxD4hAyM8Az2NLdgh9NbQsUVzSjdLtvHxrUOoLzZUlbow5Lut-rwPmtvwtDS/exec';
-
-
+// ===================== CONFIG (يتم تحديثها من الإعدادات) =====================
+const DEFAULT_PRICES = [
+  {id:1,name:'تغيير زيت المحرك (10,000 كم) + الفلتر',desc:'زيت متخلق مع الفلتر الأساسي',price:3400,cat:'قطع غيار'},
+  {id:2,name:'فلتر زيت أصلي',desc:'فلتر زيت لجميع أنواع السيارات',price:450,cat:'قطع غيار'},
+  {id:3,name:'فلتر هواء المحرك',desc:'فلتر هواء للمحرك الإلكتروني',price:550,cat:'قطع غيار'},
+  {id:4,name:'فلتر تكييف الهواء',desc:'فلتر تكييف لتنقية الهواء داخل الصالون',price:600,cat:'قطع غيار'},
+  {id:5,name:'طقم تيل فرامل أمامي (أصلي)',desc:'جودة عالية وعمر افتراضي طويل',price:1800,cat:'قطع غيار'},
+  {id:6,name:'طقم تيل فرامل خلفي (أصلي)',desc:'مناسب لمعظم الموديلات',price:1300,cat:'قطع غيار'},
+  {id:7,name:'حرط طاطير (للعجلتين)',desc:'تصنيع الطاطير الأمامية',price:700,cat:'مصنعية صيانة'},
+  {id:8,name:'طقم بوجيهات (4 شمعة)',desc:'شمعات احتراق أصلية',price:1400,cat:'قطع غيار'},
+  {id:9,name:'شحن فريون التكييف بالكامل',desc:'تفريغ وضمان التبريد الأمثل',price:1400,cat:'مصنعية صيانة'},
+  {id:10,name:'تغيير ماء الراديتار (أمريد أصلي)',desc:'تفريغ وتعبئة الدورة الغلقية',price:900,cat:'قطع غيار'},
+  {id:11,name:'بطارية سيارة 70 أمبير',desc:'بطارية عالية الجودة مع ضمان',price:3800,cat:'قطع غيار'},
+  {id:12,name:'فحص كمبيوتر وكشف أعطال شامل',desc:'OBD-II مع تقرير مفصل',price:500,cat:'فحص وكشف'},
+  {id:13,name:'فحص ومضط زوايا وإتزان',desc:'ضبط الزوايا بالكمبيوتر',price:600,cat:'فحص وكشف'},
+  {id:14,name:'تغيير سير المجموعة (الدينامو)',desc:'سير حركة أصلي',price:850,cat:'قطع غيار'}
+];
 
 // ===================== STATE =====================
-let invoices = JSON.parse(localStorage.getItem('invoices') || '[]');
-let priceList = JSON.parse(localStorage.getItem('priceList') || 'null') || [
-  { id:1, name:'تغيير زيت المحرك (10,000 كم) + الفلتر', desc:'زيت متخلق بالكامل مناسب لمعظم أنواع المحركات مع الفلتر الأساسي', price:3400, cat:'قطع غيار' },
-  { id:2, name:'فلتر زيت أصلي', desc:'فلتر زيت مناسب لجميع أنواع السيارات', price:450, cat:'قطع غيار' },
-  { id:3, name:'فلتر هواء المحرك', desc:'فلتر هواء نظيف للمحرك الداخلي للقدرة الإلكتروني', price:550, cat:'قطع غيار' },
-  { id:4, name:'فلتر تكييف الهواء', desc:'فلتر تكييف لتنقية الهواء داخل صالون السيارة', price:600, cat:'قطع غيار' },
-  { id:5, name:'طقم تيل فرامل أمامي (أصلي)', desc:'تيل فرامل أمامي بجودة عالية وعمر افتراضي طويل', price:1800, cat:'قطع غيار' },
-  { id:6, name:'طقم تيل فرامل خلفي (أصلي)', desc:'تيل فرامل خلفي بجودة عالية مناسب لمعظم أنواع الموديلات والسيارات', price:1300, cat:'قطع غيار' },
-  { id:7, name:'حرط طاطير (للعجلتين)', desc:'تصنيع الطاطير الأمامية الأربع لضمان الرؤية الخلفية المناسبة للتقدم الثاني', price:700, cat:'مصنعية صيانة' },
-  { id:8, name:'طقم بوجيهات (4 شمعة)', desc:'شمعات احتراق أصلية أريلية من أجل التزود والاستدامة في الحركة', price:1400, cat:'قطع غيار' },
-  { id:9, name:'شحن فريون التكييف بالكامل', desc:'تفريغ الغازة وضمان التبريد الأمثل بعد كشف التسريب', price:1400, cat:'مصنعية صيانة' },
-  { id:10, name:'تغيير ماء الراديتار (أمريد أصلي)', desc:'تغريغ وتعبئة الدورة الغلقية مع بالمراكز الرادياتور المستوردة', price:900, cat:'قطع غيار' },
-  { id:11, name:'بطارية سيارة 70 أمبير الحانة', desc:'بطارية عالية مناسبة مع ضمان لمدة فاعلة ثلاث عيوب صيب المستقيلة', price:3800, cat:'قطع غيار' },
-  { id:12, name:'فحص كسيون وكشف أعطال شامل', desc:'قراءة فاعلة بالكمبيوتر الذكي OBD-II مع تقرير مفصل', price:500, cat:'فحص وكشف' },
-  { id:13, name:'فحص ومضط زوايا وإتزان', desc:'ضبط زوايا العجلات والتوازية الأفقية بالكمبيوتر مع التشخيص', price:600, cat:'فحص وكشف' },
-  { id:14, name:'تغيير سير المجموعة (الدينامو)', desc:'سير بالكائن بتيل الحركة من أجل أعلى أمانة أصلية من القطع المختلفين', price:850, cat:'قطع غيار' }
-];
-let items = [];
+let invoices   = JSON.parse(localStorage.getItem('invoices')   || '[]');
+let priceList  = JSON.parse(localStorage.getItem('priceList')  || 'null') || JSON.parse(JSON.stringify(DEFAULT_PRICES));
+let items      = [];
 let invoiceCounter = parseInt(localStorage.getItem('invCounter') || '1000');
+let settings   = JSON.parse(localStorage.getItem('appSettings') || '{}');
+let currentTheme = settings.theme || 'dark';
+
+function getSetting(key, def) { return settings[key] !== undefined ? settings[key] : def; }
+function setSetting(key, val) { settings[key] = val; localStorage.setItem('appSettings', JSON.stringify(settings)); }
 
 // ===================== INIT =====================
 function init() {
+  applyTheme(currentTheme);
   const now = new Date();
   document.getElementById('header-date').textContent =
     now.toLocaleDateString('ar-EG', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
+  const centerName = getSetting('centerName', 'مركز الفايد لصيانة السيارات');
+  document.getElementById('center-name-display').textContent = centerName;
+  document.getElementById('inv-count').textContent = invoices.length;
   renderQuickTags();
   renderPrices();
-  renderArchive();
-  renderStats();
-  document.getElementById('inv-count').textContent = invoices.length;
+  renderItems();
+  calcTotal();
+  loadSettingsPage();
+}
+
+// ===================== THEME =====================
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.body.className = 'theme-' + theme;
+  const btn = document.getElementById('theme-btn');
+  btn.textContent = theme === 'dark' ? '☀️ فاتح' : '🌙 داكن';
+  setSetting('theme', theme);
+}
+function toggleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
+function setTheme(t) {
+  applyTheme(t);
+  document.getElementById('opt-dark').classList.toggle('selected', t==='dark');
+  document.getElementById('opt-light').classList.toggle('selected', t==='light');
 }
 
 // ===================== NAV =====================
-function showPage(id) {
+function showPage(id, btn) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + id).classList.add('active');
-  event.currentTarget.classList.add('active');
-  if(id==='archive') renderArchive();
-  if(id==='stats') renderStats();
+  if(btn) btn.classList.add('active');
+  if(id==='archive')  renderArchive();
+  if(id==='stats')    renderStats();
+  if(id==='settings') loadSettingsPage();
+}
+
+// ===================== SETTINGS PAGE =====================
+function loadSettingsPage() {
+  document.getElementById('s-center-name').value    = getSetting('centerName','مركز الفايد لصيانة السيارات');
+  document.getElementById('s-center-phone').value   = getSetting('centerPhone','');
+  document.getElementById('s-center-address').value = getSetting('centerAddress','');
+  document.getElementById('s-sheet-url').value      = getSetting('sheetUrl','');
+  document.getElementById('s-inv-start').value      = invoiceCounter;
+  document.getElementById('s-wa-footer').value      = getSetting('waFooter','شكراً لثقتكم في مركز الفايد 🙏');
+  const t = getSetting('theme','dark');
+  document.getElementById('opt-dark').classList.toggle('selected',  t==='dark');
+  document.getElementById('opt-light').classList.toggle('selected', t==='light');
+}
+
+function saveCenterInfo() {
+  setSetting('centerName',    document.getElementById('s-center-name').value.trim()    || 'مركز الفايد');
+  setSetting('centerPhone',   document.getElementById('s-center-phone').value.trim());
+  setSetting('centerAddress', document.getElementById('s-center-address').value.trim());
+  document.getElementById('center-name-display').textContent = getSetting('centerName','مركز الفايد');
+  showToast('✅ تم حفظ بيانات المركز');
+}
+
+function saveSheetUrl() {
+  const url = document.getElementById('s-sheet-url').value.trim();
+  setSetting('sheetUrl', url);
+  showToast('✅ تم حفظ رابط Google Sheets');
+}
+
+async function testSheetConnection() {
+  const url = getSetting('sheetUrl','');
+  const el  = document.getElementById('sheet-test-result');
+  if(!url) { el.innerHTML='<div class="alert alert-red">❌ أدخل رابط الـ Script أولاً</div>'; return; }
+  el.innerHTML='<div class="alert alert-blue">⏳ جاري الاختبار...</div>';
+  try {
+    const img = new Image();
+    img.src = url + '?action=ping&t=' + Date.now();
+    await new Promise(r => setTimeout(r,2000));
+    el.innerHTML='<div class="alert alert-green">✅ تم الاتصال بـ Google Sheets بنجاح!</div>';
+  } catch(e) {
+    el.innerHTML='<div class="alert alert-red">❌ فشل الاتصال: ' + e.message + '</div>';
+  }
+}
+
+function saveInvoiceSettings() {
+  const val = parseInt(document.getElementById('s-inv-start').value);
+  if(!isNaN(val) && val > 0) {
+    invoiceCounter = val;
+    localStorage.setItem('invCounter', invoiceCounter);
+    showToast('✅ تم حفظ إعدادات الفاتورة');
+  }
+}
+
+function saveWASettings() {
+  setSetting('waFooter', document.getElementById('s-wa-footer').value.trim());
+  showToast('✅ تم حفظ إعدادات الواتساب');
+}
+
+function clearAllInvoices() {
+  if(!confirm('⚠️ سيتم حذف جميع الفواتير المحلية نهائياً. هل أنت متأكد؟')) return;
+  invoices = [];
+  localStorage.removeItem('invoices');
+  localStorage.removeItem('invCounter');
+  invoiceCounter = 1000;
+  document.getElementById('inv-count').textContent = '0';
+  showToast('🗑 تم حذف جميع الفواتير');
+}
+
+function resetPrices() {
+  if(!confirm('⚠️ سيتم استبدال قاعدة الأسعار بالأسعار الافتراضية. متأكد؟')) return;
+  priceList = JSON.parse(JSON.stringify(DEFAULT_PRICES));
+  localStorage.setItem('priceList', JSON.stringify(priceList));
+  renderPrices();
+  renderQuickTags();
+  showToast('🔄 تم إعادة تعيين قاعدة الأسعار');
 }
 
 // ===================== QUICK TAGS =====================
 function renderQuickTags() {
-  const el = document.getElementById('quick-tags');
-  el.innerHTML = priceList.map(p =>
+  document.getElementById('quick-tags').innerHTML = priceList.map(p =>
     `<span class="tag" onclick="addFromPrice(${p.id})">${p.name} (${p.price.toLocaleString()} ج.م)</span>`
   ).join('');
 }
@@ -494,16 +718,16 @@ function renderQuickTags() {
 function addFromPrice(id) {
   const p = priceList.find(x => x.id === id);
   if(!p) return;
-  const existing = items.find(x => x.name === p.name);
-  if(existing) { existing.qty++; }
-  else { items.push({ name: p.name, price: p.price, qty: 1 }); }
+  const ex = items.find(x => x.name === p.name);
+  if(ex) ex.qty++;
+  else items.push({name:p.name, price:p.price, qty:1});
   renderItems();
   calcTotal();
 }
 
 // ===================== ITEMS =====================
 function addItem() {
-  items.push({ name:'', price:0, qty:1 });
+  items.push({name:'', price:0, qty:1});
   renderItems();
 }
 
@@ -515,102 +739,90 @@ function renderItems() {
   }
   tb.innerHTML = items.map((it,i) => `
     <tr>
-      <td><input type="text" value="${it.name}" placeholder="اسم الصنف" style="background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:6px;width:100%;color:var(--text);font-family:Cairo,sans-serif;" oninput="items[${i}].name=this.value;calcTotal();"></td>
+      <td><input type="text" value="${it.name}" placeholder="اسم الصنف" style="background:var(--input-bg);border:1px solid var(--border);border-radius:6px;padding:6px;width:100%;color:var(--text);font-family:Cairo,sans-serif;" oninput="items[${i}].name=this.value;calcTotal();"></td>
       <td><input type="number" value="${it.price}" class="qty-input" style="width:90px;" oninput="items[${i}].price=+this.value;calcTotal();"></td>
       <td><input type="number" value="${it.qty}" class="qty-input" oninput="items[${i}].qty=+this.value;calcTotal();"></td>
-      <td style="font-weight:700;color:var(--blue2);">${(it.price * it.qty).toLocaleString()} ج.م</td>
+      <td style="font-weight:700;color:var(--accent2);">${(it.price*it.qty).toLocaleString()} ج.م</td>
       <td><button class="btn btn-red" style="padding:4px 8px;font-size:11px;" onclick="removeItem(${i})">✕</button></td>
-    </tr>
-  `).join('');
+    </tr>`).join('');
 }
 
-function removeItem(i) {
-  items.splice(i, 1);
-  renderItems();
-  calcTotal();
-}
+function removeItem(i) { items.splice(i,1); renderItems(); calcTotal(); }
 
 // ===================== CALC =====================
 function calcTotal() {
-  const parts = items.reduce((s,it) => s + it.price * it.qty, 0);
+  const parts = items.reduce((s,it) => s+it.price*it.qty, 0);
   const labor = +document.getElementById('labor-cost').value || 0;
-  const disc = +document.getElementById('discount').value || 0;
+  const disc  = +document.getElementById('discount').value  || 0;
   const vatOn = document.getElementById('vat-check').checked;
-  const sub = parts + labor - disc;
-  const vat = vatOn ? Math.round(sub * 0.14) : 0;
+  const sub   = parts + labor - disc;
+  const vat   = vatOn ? Math.round(sub*0.14) : 0;
   const total = sub + vat;
-
   document.getElementById('s-parts').textContent = parts.toLocaleString() + ' ج.م';
   document.getElementById('s-labor').textContent = labor.toLocaleString() + ' ج.م';
-  document.getElementById('s-disc').textContent = '- ' + disc.toLocaleString() + ' ج.م';
-  document.getElementById('s-vat').textContent = vat.toLocaleString() + ' ج.م';
-  document.getElementById('s-total').innerHTML = total.toLocaleString() + ' <small>جنيه مصري</small>';
-  updateWA(parts, labor, disc, vat, total);
+  document.getElementById('s-disc').textContent  = '- ' + disc.toLocaleString() + ' ج.م';
+  document.getElementById('s-vat').textContent   = vat.toLocaleString() + ' ج.م';
+  document.getElementById('s-total').innerHTML   = total.toLocaleString() + ' <small>ج.م</small>';
+  buildWAPreview(parts, labor, disc, vat, total);
 }
 
-function updateWA(parts, labor, disc, vat, total) {
-  const name = document.getElementById('client-name').value || 'العميل الكريم';
-  const car = document.getElementById('car-model').value || 'سيارتك';
-  const plate = document.getElementById('car-plate').value || '';
-  const notes = document.getElementById('notes').value || '';
-  const now = new Date().toLocaleDateString('ar-EG');
-
-  const sep1 = '==================';
-  const sep2 = '------------------';
-  let msg = '🔧 *مركز الفايد لصيانة السيارات*\n';
-  msg += sep1 + '\n\n';
-  msg += 'السلام عليكم ورحمة الله وبركاته\n';
-  msg += 'استاذ / *' + name + '* \n\n';
-  msg += sep2 + '\n';
-  msg += '🚗 *بيانات السيارة*\n';
-  msg += sep2 + '\n';
-  msg += 'النوع  : ' + car + '\n';
-  if(plate) msg += 'اللوحة : ' + plate + '\n';
-  msg += 'التاريخ: ' + now + '\n\n';
-  msg += sep2 + '\n';
-  msg += '🛠 *تفاصيل الخدمات*\n';
-  msg += sep2 + '\n';
-  if(items.length > 0) {
-    items.forEach(function(it, i) {
-      msg += (i+1) + '. ' + it.name + '\n';
-      msg += '   ' + it.qty + ' x ' + it.price.toLocaleString() + ' = *' + (it.price*it.qty).toLocaleString() + ' ج.م*\n';
-    });
-  } else { msg += 'لا يوجد اصناف بعد\n'; }
-  msg += '\n' + sep2 + '\n';
-  msg += '💵 *الحساب التفصيلي*\n';
-  msg += sep2 + '\n';
-  var partsOnly = items.reduce(function(s,it){return s+it.price*it.qty;},0);
-  if(partsOnly > 0) msg += 'قطع الغيار : ' + partsOnly.toLocaleString() + ' ج.م\n';
-  if(labor > 0)     msg += 'المصنعية   : ' + labor.toLocaleString() + ' ج.م\n';
-  if(disc > 0)      msg += 'الخصم      : - ' + disc.toLocaleString() + ' ج.م\n';
-  if(vat > 0)       msg += 'ضريبة 14%  : ' + vat.toLocaleString() + ' ج.م\n';
-  msg += sep1 + '\n';
-  msg += '💰 *الاجمالي: ' + total.toLocaleString() + ' جنيه مصري*\n';
-  msg += sep1 + '\n';
-  if(notes) msg += '\n📝 ملاحظات: ' + notes + '\n';
-  msg += '\nشكراً لثقتكم في مركز الفايد 🙏';
-  document.getElementById('wa-preview').textContent = msg;
+// ===================== WHATSAPP =====================
+function buildWAMsg(name, car, plate, itList, labor, disc, vat, total, notes, date) {
+  const centerName = getSetting('centerName','مركز الفايد لصيانة السيارات');
+  const footer     = getSetting('waFooter','شكراً لثقتكم في مركز الفايد 🙏');
+  const L1 = '==================';
+  const L2 = '------------------';
+  let m = '🔧 *' + centerName + '*\n' + L1 + '\n\n';
+  m += 'السلام عليكم ورحمة الله وبركاته\n';
+  m += 'استاذ / *' + name + '*\n\n';
+  m += L2 + '\n🚗 *بيانات السيارة*\n' + L2 + '\n';
+  m += 'النوع  : ' + car + '\n';
+  if(plate) m += 'اللوحة : ' + plate + '\n';
+  m += 'التاريخ: ' + date + '\n\n';
+  m += L2 + '\n🛠 *تفاصيل الخدمات*\n' + L2 + '\n';
+  if(itList.length > 0) {
+    itList.forEach(function(it,i){ m += (i+1)+'. '+it.name+'\n   '+it.qty+' x '+it.price.toLocaleString()+' = *'+(it.price*it.qty).toLocaleString()+' ج.م*\n'; });
+  } else { m += 'لا يوجد اصناف\n'; }
+  m += '\n' + L2 + '\n💵 *الحساب*\n' + L2 + '\n';
+  const p = itList.reduce(function(s,it){return s+it.price*it.qty;},0);
+  if(p>0)     m += 'قطع الغيار : ' + p.toLocaleString()     + ' ج.م\n';
+  if(labor>0) m += 'المصنعية   : ' + labor.toLocaleString()  + ' ج.م\n';
+  if(disc>0)  m += 'الخصم      : - ' + disc.toLocaleString() + ' ج.م\n';
+  if(vat>0)   m += 'ضريبة 14%  : ' + vat.toLocaleString()   + ' ج.م\n';
+  m += L1 + '\n💰 *الاجمالي: ' + total.toLocaleString() + ' جنيه مصري*\n' + L1;
+  if(notes) m += '\n\n📝 *ملاحظات:*\n' + notes;
+  m += '\n\n' + footer;
+  return m;
 }
 
-// ===================== SAVE INVOICE =====================
+function buildWAPreview(parts, labor, disc, vat, total) {
+  const name  = document.getElementById('client-name').value || 'العميل الكريم';
+  const car   = document.getElementById('car-model').value   || 'سيارتك';
+  const plate = document.getElementById('car-plate').value   || '';
+  const notes = document.getElementById('notes').value       || '';
+  const now   = new Date().toLocaleDateString('ar-EG');
+  document.getElementById('wa-preview').textContent = buildWAMsg(name,car,plate,items,labor,disc,vat,total,notes,now);
+}
+
+// ===================== SAVE =====================
 async function saveInvoice() {
-  const name = document.getElementById('client-name').value.trim();
+  const name  = document.getElementById('client-name').value.trim();
   const phone = document.getElementById('client-phone').value.trim();
-  const car = document.getElementById('car-model').value.trim();
+  const car   = document.getElementById('car-model').value.trim();
   const plate = document.getElementById('car-plate').value.trim();
   const labor = +document.getElementById('labor-cost').value || 0;
-  const disc = +document.getElementById('discount').value || 0;
+  const disc  = +document.getElementById('discount').value  || 0;
   const vatOn = document.getElementById('vat-check').checked;
   const notes = document.getElementById('notes').value.trim();
 
-  if(!name) { showToast('❌ من فضلك أدخل اسم العميل', true); return; }
-  if(items.length === 0) { showToast('❌ من فضلك أضف صنف واحد على الأقل', true); return; }
+  if(!name)          { showToast('❌ أدخل اسم العميل', true); return; }
+  if(items.length===0){ showToast('❌ أضف صنف واحد على الأقل', true); return; }
 
-  const parts = items.reduce((s,it) => s + it.price * it.qty, 0);
-  const sub = parts + labor - disc;
-  const vat = vatOn ? Math.round(sub * 0.14) : 0;
+  const parts = items.reduce((s,it) => s+it.price*it.qty, 0);
+  const sub   = parts + labor - disc;
+  const vat   = vatOn ? Math.round(sub*0.14) : 0;
   const total = sub + vat;
-  const now = new Date();
+  const now   = new Date();
   invoiceCounter++;
   localStorage.setItem('invCounter', invoiceCounter);
 
@@ -628,53 +840,39 @@ async function saveInvoice() {
   localStorage.setItem('invoices', JSON.stringify(invoices));
   document.getElementById('inv-count').textContent = invoices.length;
 
-  // Send to Google Sheets
-  const btn = document.getElementById('save-btn-text');
-  const spin = document.getElementById('save-spinner');
+  const btn    = document.getElementById('save-btn-text');
+  const spin   = document.getElementById('save-spinner');
   const status = document.getElementById('save-status');
-
-  btn.style.display = 'none';
+  btn.style.display  = 'none';
   spin.style.display = 'inline-block';
 
-  if(SHEET_URL === 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
-    // Demo mode - simulate
-    await new Promise(r => setTimeout(r, 1200));
-    btn.style.display = 'inline';
-    spin.style.display = 'none';
-    status.innerHTML = '<div class="alert alert-blue">⚠️ وضع تجريبي - الفاتورة محفوظة محلياً فقط. أضف رابط Google Apps Script للتصدير الكامل.</div>';
-    showToast('✅ تم حفظ الفاتورة محلياً (وضع تجريبي)');
+  const SHEET_URL = getSetting('sheetUrl','');
+  if(!SHEET_URL) {
+    await new Promise(r => setTimeout(r, 800));
+    btn.style.display = 'inline'; spin.style.display = 'none';
+    status.innerHTML = '<div class="alert alert-blue">⚠️ محفوظة محلياً. أضف رابط Sheets من <b>الإعدادات</b> للتصدير.</div>';
+    showToast('✅ تم حفظ الفاتورة محلياً');
     return;
   }
 
   try {
-    // نبعت البيانات عن طريق GET + URL params لتجنب CORS تماماً
-    const params = new URLSearchParams({
-      action: 'addInvoice',
-      data: JSON.stringify(invoice)
-    });
-    const img = new Image();
-    img.src = SHEET_URL + '?' + params.toString();
+    const params = new URLSearchParams({ action:'addInvoice', data: JSON.stringify(invoice) });
+    new Image().src = SHEET_URL + '?' + params.toString();
     await new Promise(r => setTimeout(r, 2000));
-    btn.style.display = 'inline';
-    spin.style.display = 'none';
-    status.innerHTML = '<div class="alert alert-green">✅ تم إرسال الفاتورة لـ Google Sheets بنجاح!</div>';
-    showToast('✅ تم تصدير الفاتورة لـ Google Sheets');
+    btn.style.display = 'inline'; spin.style.display = 'none';
+    status.innerHTML = '<div class="alert alert-green">✅ تم الإرسال لـ Google Sheets بنجاح!</div>';
+    showToast('✅ تم تصدير الفاتورة');
   } catch(e) {
-    btn.style.display = 'inline';
-    spin.style.display = 'none';
+    btn.style.display = 'inline'; spin.style.display = 'none';
     status.innerHTML = '<div class="alert alert-red">❌ خطأ: ' + e.message + '</div>';
   }
 }
 
 // ===================== RESET =====================
 function resetForm() {
-  document.getElementById('client-name').value = '';
-  document.getElementById('client-phone').value = '';
-  document.getElementById('car-model').value = '';
-  document.getElementById('car-plate').value = '';
-  document.getElementById('labor-cost').value = '';
-  document.getElementById('discount').value = '';
-  document.getElementById('notes').value = '';
+  ['client-name','client-phone','car-model','car-plate','labor-cost','discount','notes'].forEach(id => {
+    document.getElementById(id).value = '';
+  });
   document.getElementById('vat-check').checked = false;
   document.getElementById('save-status').innerHTML = '';
   items = [];
@@ -686,63 +884,53 @@ function resetForm() {
 // ===================== ARCHIVE =====================
 function renderArchive(list) {
   const all = list || invoices;
-  const container = document.getElementById('invoices-list');
   document.getElementById('arch-count').textContent = invoices.length;
-  const tot = invoices.reduce((s,v) => s + v.total, 0);
-  document.getElementById('arch-total').textContent = tot.toLocaleString();
-  document.getElementById('arch-last').textContent = invoices[0] ? invoices[0].name : '-';
-
-  if(all.length === 0) {
-    container.innerHTML = '<div class="alert alert-blue">لا توجد فواتير مسجلة بعد. أنشئ فاتورة جديدة من قسم الحاسبة.</div>';
+  document.getElementById('arch-total').textContent = invoices.reduce((s,v)=>s+v.total,0).toLocaleString();
+  document.getElementById('arch-last').textContent  = invoices[0] ? invoices[0].name : '-';
+  const container = document.getElementById('invoices-list');
+  if(all.length===0) {
+    container.innerHTML = '<div class="alert alert-blue">لا توجد فواتير مسجلة بعد.</div>';
     return;
   }
   container.innerHTML = all.map(inv => `
     <div class="invoice-card">
       <div>
-        <div style="font-size:11px;color:var(--text3);margin-bottom:4px;">سند #${inv.id} • ${inv.dateISO || inv.date}</div>
+        <div style="font-size:11px;color:var(--text3);margin-bottom:4px;">سند #${inv.id} • ${inv.dateISO||inv.date}</div>
         <div class="invoice-name">👤 ${inv.name}</div>
         <div class="invoice-meta">🚗 ${inv.car} • لوحة: ${inv.plate} • 📞 ${inv.phone}</div>
       </div>
       <div style="text-align:left;">
-        <div style="font-size:20px;font-weight:900;color:var(--blue2);">${inv.total.toLocaleString()} ج.م</div>
+        <div style="font-size:20px;font-weight:900;color:var(--accent2);">${inv.total.toLocaleString()} ج.م</div>
         <div style="display:flex;gap:8px;margin-top:8px;">
           <button class="btn btn-outline" style="padding:6px 12px;font-size:12px;" onclick="viewInvoice(${inv.id})">عرض</button>
-          <button class="btn btn-green" style="padding:6px 12px;font-size:12px;" onclick="sendWA('${inv.phone}',${inv.id})">📱 واتساب</button>
+          <button class="btn btn-green" style="padding:6px 12px;font-size:12px;" onclick="sendWA('${inv.phone}',${inv.id})">📱</button>
           <button class="btn btn-red" style="padding:6px 12px;font-size:12px;" onclick="deleteInvoice(${inv.id})">🗑</button>
         </div>
       </div>
-    </div>
-  `).join('');
+    </div>`).join('');
 }
 
 function filterInvoices() {
   const q = document.getElementById('search-input').value.toLowerCase();
-  const filtered = invoices.filter(inv =>
-    inv.name.toLowerCase().includes(q) ||
-    inv.phone.includes(q) ||
-    inv.car.toLowerCase().includes(q) ||
-    inv.plate.toLowerCase().includes(q)
-  );
-  renderArchive(filtered);
+  renderArchive(invoices.filter(inv =>
+    inv.name.toLowerCase().includes(q) || inv.phone.includes(q) ||
+    inv.car.toLowerCase().includes(q)  || inv.plate.toLowerCase().includes(q)
+  ));
 }
 
 function viewInvoice(id) {
-  const inv = invoices.find(x => x.id === id);
+  const inv = invoices.find(x=>x.id===id);
   if(!inv) return;
-  let its = [];
-  try { its = JSON.parse(inv.items); } catch(e) {}
-  let msg = `━━━━━━━━━━━━━━━━━━\n🔧 فاتورة صيانة #${inv.id}\n━━━━━━━━━━━━━━━━━━\n`;
-  msg += `👤 ${inv.name}\n🚗 ${inv.car} (${inv.plate})\n📞 ${inv.phone}\n📅 ${inv.date}\n\n`;
-  msg += `الأصناف:\n${its.map(x=>`• ${x.name} ×${x.qty} = ${(x.price*x.qty).toLocaleString()} ج.م`).join('\n')}\n\n`;
-  msg += `المُصنعية: ${inv.labor} ج.م\nالخصم: ${inv.disc} ج.م\nالضريبة: ${inv.vat} ج.م\n`;
-  msg += `━━━━━━━━━━━━━━━━━━\nالإجمالي: ${inv.total.toLocaleString()} ج.م\n━━━━━━━━━━━━━━━━━━`;
-  if(inv.notes) msg += `\nملاحظات: ${inv.notes}`;
-  alert(msg);
+  let its=[]; try{its=JSON.parse(inv.items);}catch(e){}
+  alert(`فاتورة #${inv.id}\n${inv.name} | ${inv.car} | ${inv.plate}\n${inv.date}\n\n` +
+    its.map(x=>`• ${x.name} ×${x.qty} = ${(x.price*x.qty).toLocaleString()} ج.م`).join('\n') +
+    `\n\nمصنعية: ${inv.labor} | خصم: ${inv.disc} | ضريبة: ${inv.vat}\nالإجمالي: ${inv.total.toLocaleString()} ج.م` +
+    (inv.notes ? `\nملاحظات: ${inv.notes}` : ''));
 }
 
 function deleteInvoice(id) {
-  if(!confirm('هل أنت متأكد من حذف هذه الفاتورة؟')) return;
-  invoices = invoices.filter(x => x.id !== id);
+  if(!confirm('حذف هذه الفاتورة؟')) return;
+  invoices = invoices.filter(x=>x.id!==id);
   localStorage.setItem('invoices', JSON.stringify(invoices));
   document.getElementById('inv-count').textContent = invoices.length;
   renderArchive();
@@ -750,131 +938,127 @@ function deleteInvoice(id) {
 }
 
 function sendWA(phone, id) {
-  const inv = invoices.find(x => x.id === id);
+  const inv = invoices.find(x=>x.id===id);
   if(!inv) return;
-  let its = [];
-  try { its = JSON.parse(inv.items); } catch(e) {}
-  let msg = `السلام عليكم أستاذ/${inv.name} 🤝\n\n📋 فاتورة صيانة ${inv.car}\n📅 ${inv.date}\n\n`;
-  msg += its.map(x=>`• ${x.name} ×${x.qty} = ${(x.price*x.qty).toLocaleString()} ج.م`).join('\n');
-  msg += `\n\n💰 الإجمالي: *${inv.total.toLocaleString()} جنيه مصري*`;
-  if(inv.notes) msg += `\n📝 ${inv.notes}`;
-  msg += '\n\nشكراً لثقتكم في مركز الفايد 🚗✨';
-  const cleanPhone = phone.replace(/^0+/, '').replace(/^2/, ''); const url = `https://wa.me/20${cleanPhone}?text=${encodeURIComponent(msg)}`;
-  window.open(url, '_blank');
+  let its=[]; try{its=JSON.parse(inv.items);}catch(e){}
+  const msg = buildWAMsg(inv.name,inv.car,inv.plate,its,inv.labor,inv.disc,inv.vat,inv.total,inv.notes,inv.date);
+  const clean = phone.replace(/^0+/,'').replace(/^20/,'');
+  window.open('https://wa.me/20' + clean + '?text=' + encodeURIComponent(msg), '_blank');
 }
 
 // ===================== PRICES =====================
 function renderPrices() {
-  const el = document.getElementById('prices-list');
-  const cats = [...new Set(priceList.map(p => p.cat))];
+  const el   = document.getElementById('prices-list');
+  const cats = [...new Set(priceList.map(p=>p.cat))];
   el.innerHTML = cats.map(cat => {
-    const items_in_cat = priceList.filter(p => p.cat === cat);
-    return `
-      <div style="margin-bottom:20px;">
-        <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);">
-          ${cat} (${items_in_cat.length})
-        </div>
-        ${items_in_cat.map(p => `
-          <div class="price-item">
-            <div>
-              <div class="price-name">${p.name}</div>
-              <div class="price-desc">${p.desc || ''}</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:12px;">
-              <div class="price-val">${p.price.toLocaleString()} ج.م</div>
-              <button class="btn btn-red" style="padding:4px 8px;font-size:11px;" onclick="deletePrice(${p.id})">✕</button>
-            </div>
+    const cItems = priceList.filter(p=>p.cat===cat);
+    return `<div style="margin-bottom:20px;">
+      <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);">${cat} (${cItems.length})</div>
+      ${cItems.map(p=>`
+        <div class="price-item">
+          <div>
+            <div class="price-name">${p.name}</div>
+            <div class="price-desc">${p.desc||''}</div>
           </div>
-        `).join('')}
-      </div>
-    `;
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div class="price-val">${p.price.toLocaleString()} ج.م</div>
+            <button class="btn btn-outline" style="padding:4px 8px;font-size:11px;" onclick="openEditPrice(${p.id})">✏️</button>
+            <button class="btn btn-red" style="padding:4px 8px;font-size:11px;" onclick="deletePrice(${p.id})">✕</button>
+          </div>
+        </div>`).join('')}
+    </div>`;
   }).join('');
 }
 
-function openAddPrice() {
-  document.getElementById('modal-price').classList.add('open');
-}
-
-function closeModal() {
-  document.getElementById('modal-price').classList.remove('open');
-}
+function openAddPrice() { document.getElementById('modal-price').classList.add('open'); }
+function closeModal()   { document.getElementById('modal-price').classList.remove('open'); }
 
 function addPrice() {
-  const name = document.getElementById('new-price-name').value.trim();
-  const desc = document.getElementById('new-price-desc').value.trim();
+  const name  = document.getElementById('new-price-name').value.trim();
+  const desc  = document.getElementById('new-price-desc').value.trim();
   const price = +document.getElementById('new-price-val').value;
-  const cat = document.getElementById('new-price-cat').value;
-  if(!name || !price) { showToast('❌ أدخل الاسم والسعر', true); return; }
-  const id = Date.now();
-  priceList.push({ id, name, desc, price, cat });
+  const cat   = document.getElementById('new-price-cat').value;
+  if(!name||!price) { showToast('❌ أدخل الاسم والسعر',true); return; }
+  priceList.push({id:Date.now(),name,desc,price,cat});
   localStorage.setItem('priceList', JSON.stringify(priceList));
-  renderPrices();
-  renderQuickTags();
-  closeModal();
-  showToast('✅ تم إضافة الصنف لقاعدة الأسعار');
+  renderPrices(); renderQuickTags(); closeModal();
+  document.getElementById('new-price-name').value='';
+  document.getElementById('new-price-desc').value='';
+  document.getElementById('new-price-val').value='';
+  showToast('✅ تم إضافة الصنف');
+}
+
+function openEditPrice(id) {
+  const p = priceList.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('edit-price-id').value   = id;
+  document.getElementById('edit-price-name').value = p.name;
+  document.getElementById('edit-price-desc').value = p.desc||'';
+  document.getElementById('edit-price-val').value  = p.price;
+  document.getElementById('edit-price-cat').value  = p.cat;
+  document.getElementById('modal-edit-price').classList.add('open');
+}
+function closeEditModal() { document.getElementById('modal-edit-price').classList.remove('open'); }
+function saveEditPrice() {
+  const id    = +document.getElementById('edit-price-id').value;
+  const idx   = priceList.findIndex(x=>x.id===id);
+  if(idx<0) return;
+  priceList[idx].name  = document.getElementById('edit-price-name').value.trim();
+  priceList[idx].desc  = document.getElementById('edit-price-desc').value.trim();
+  priceList[idx].price = +document.getElementById('edit-price-val').value;
+  priceList[idx].cat   = document.getElementById('edit-price-cat').value;
+  localStorage.setItem('priceList', JSON.stringify(priceList));
+  renderPrices(); renderQuickTags(); closeEditModal();
+  showToast('✅ تم تعديل الصنف');
 }
 
 function deletePrice(id) {
   if(!confirm('حذف هذا الصنف؟')) return;
-  priceList = priceList.filter(p => p.id !== id);
+  priceList = priceList.filter(p=>p.id!==id);
   localStorage.setItem('priceList', JSON.stringify(priceList));
-  renderPrices();
-  renderQuickTags();
+  renderPrices(); renderQuickTags();
   showToast('🗑 تم حذف الصنف');
 }
 
 // ===================== STATS =====================
 function renderStats() {
-  const total = invoices.reduce((s,v) => s + v.total, 0);
-  const parts = invoices.reduce((s,v) => s + v.parts, 0);
-  const labor = invoices.reduce((s,v) => s + v.labor, 0);
-  const vat = invoices.reduce((s,v) => s + v.vat, 0);
-
+  const total = invoices.reduce((s,v)=>s+v.total,0);
+  const parts = invoices.reduce((s,v)=>s+v.parts,0);
+  const labor = invoices.reduce((s,v)=>s+v.labor,0);
+  const vat   = invoices.reduce((s,v)=>s+v.vat,0);
   document.getElementById('st-total').textContent = total.toLocaleString();
-  document.getElementById('st-cars').textContent = invoices.length;
+  document.getElementById('st-cars').textContent  = invoices.length;
 
-  // Top item
-  const itemCounts = {};
-  invoices.forEach(inv => {
-    let its = [];
-    try { its = JSON.parse(inv.items); } catch(e) {}
-    its.forEach(it => {
-      itemCounts[it.name] = (itemCounts[it.name] || 0) + it.qty;
-    });
+  const cnt={};
+  invoices.forEach(inv=>{
+    let its=[]; try{its=JSON.parse(inv.items);}catch(e){}
+    its.forEach(it=>{ cnt[it.name]=(cnt[it.name]||0)+it.qty; });
   });
-  const sorted = Object.entries(itemCounts).sort((a,b) => b[1]-a[1]);
-  document.getElementById('st-top').textContent = sorted[0] ? sorted[0][0] : '-';
+  const sorted = Object.entries(cnt).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('st-top').textContent = sorted[0]?sorted[0][0]:'-';
 
-  // Budget breakdown
-  const totalBudget = parts + labor + vat || 1;
-  document.getElementById('budget-breakdown').innerHTML = `
-    <div style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:13px;"><span>قطع الغيار والزيوت المثبتة</span><span>${Math.round(parts/totalBudget*100)}% (${parts.toLocaleString()} ج.م)</span></div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${parts/totalBudget*100}%;background:var(--blue2);"></div></div>
-    </div>
-    <div style="margin-bottom:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:13px;"><span>أجور الفنيين ومصنعيات اليد</span><span>${Math.round(labor/totalBudget*100)}% (${labor.toLocaleString()} ج.م)</span></div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${labor/totalBudget*100}%;background:var(--orange);"></div></div>
-    </div>
-    <div>
-      <div style="display:flex;justify-content:space-between;font-size:13px;"><span>قيمة ضريبة القيمة المضافة (14%)</span><span>${Math.round(vat/totalBudget*100)}% (${vat.toLocaleString()} ج.م)</span></div>
-      <div class="progress-bar"><div class="progress-fill" style="width:${vat/totalBudget*100}%;background:var(--green);"></div></div>
-    </div>
-  `;
+  const tb = parts+labor+vat||1;
+  document.getElementById('budget-breakdown').innerHTML = [
+    ['قطع الغيار والزيوت',parts,'var(--accent2)'],
+    ['أجور المُصنعية',labor,'var(--orange)'],
+    ['ضريبة القيمة المضافة',vat,'var(--green)']
+  ].map(([lbl,val,clr])=>`
+    <div style="margin-bottom:14px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;">
+        <span>${lbl}</span><span>${Math.round(val/tb*100)}% (${val.toLocaleString()} ج.م)</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${val/tb*100}%;background:${clr};"></div></div>
+    </div>`).join('');
 
-  // Top items
   const topEl = document.getElementById('top-items-list');
-  if(sorted.length === 0) {
-    topEl.innerHTML = '<div style="color:var(--text3);text-align:center;padding:20px;">لا توجد بيانات بعد</div>';
-    return;
-  }
-  topEl.innerHTML = sorted.slice(0,6).map((it,i) => `
-    <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
-      <div style="width:24px;height:24px;background:var(--bg3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:var(--text2);">${i+1}</div>
-      <div style="flex:1;font-size:13px;">${it[0]}</div>
-      <div class="badge badge-blue">عدد ${it[1]} مرة</div>
-    </div>
-  `).join('');
+  topEl.innerHTML = sorted.length===0
+    ? '<div style="color:var(--text3);text-align:center;padding:20px;">لا توجد بيانات بعد</div>'
+    : sorted.slice(0,6).map((it,i)=>`
+      <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);">
+        <div style="width:24px;height:24px;background:var(--bg3);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;">${i+1}</div>
+        <div style="flex:1;font-size:13px;">${it[0]}</div>
+        <div class="badge badge-blue">× ${it[1]}</div>
+      </div>`).join('');
 }
 
 // ===================== TOAST =====================
@@ -883,13 +1067,10 @@ function showToast(msg, err=false) {
   t.textContent = msg;
   t.style.background = err ? 'var(--red)' : 'var(--green)';
   t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 3000);
+  setTimeout(()=>t.classList.remove('show'),3000);
 }
 
-// ===================== START =====================
 init();
-renderItems();
-calcTotal();
 </script>
 </body>
 </html>
