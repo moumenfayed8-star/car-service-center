@@ -199,7 +199,11 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
     <div class="logo-icon">🔧</div>
     <div class="logo-text">
       <h1 id="center-name-display">مركز الفايد لصيانة السيارات</h1>
-      <p><span class="status-dot dot-green"></span> مرتبط بـ Google Sheets</p>
+      <p>
+  <span class="status-dot dot-green" id="sync-dot"></span>
+  <span id="sync-text">جاري الاتصال...</span>
+  <span id="live-badge" style="display:none;margin-right:6px;background:#f85149;color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;animation:pulse 1.5s infinite;">● LIVE</span>
+</p>
     </div>
   </div>
   <div class="header-right">
@@ -339,11 +343,16 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
       <div class="stat-value" id="arch-last" style="font-size:16px;">-</div>
     </div>
   </div>
-  <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center;">
+  <div style="display:flex;gap:10px;margin-bottom:8px;align-items:center;">
     <div class="search-box" style="flex:1;margin-bottom:0;">
       <input type="text" id="search-input" placeholder="ابحث بالاسم أو رقم الهاتف أو نوع السيارة..." oninput="filterInvoices()">
     </div>
-    <button class="btn btn-outline" onclick="refreshFromSheet()" id="refresh-btn" title="تحديث من Google Sheets">🔄 تحديث من Sheets</button>
+    <button class="btn btn-outline" onclick="refreshFromSheet()" id="refresh-btn" title="تحديث من Google Sheets">🔄 تحديث</button>
+  </div>
+  <div style="font-size:11px;color:var(--text3);margin-bottom:12px;display:flex;align-items:center;gap:6px;">
+    <span class="live-dot"></span>
+    <span>تحديث تلقائي كل 30 ثانية — البيانات مشتركة مع جميع المستخدمين</span>
+    <span id="last-refresh-label" style="margin-right:auto;"></span>
   </div>
   <div id="invoices-list"></div>
 </div>
@@ -473,6 +482,21 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
       <textarea id="s-wa-footer" rows="2" placeholder="شكراً لثقتكم في مركز الفايد 🙏"></textarea>
     </div>
     <button class="btn btn-primary" onclick="saveWASettings()">💾 حفظ</button>
+  </div>
+
+  <!-- Share -->
+  <div class="settings-section" style="border-color:var(--green);">
+    <h3 style="color:var(--green);">🔗 مشاركة التطبيق مع الفريق</h3>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:12px;line-height:1.8;">
+      أي شخص عنده رابط التطبيق سيشوف نفس البيانات الموجودة في Google Sheets. البيانات تتحدث تلقائياً كل 30 ثانية لكل المستخدمين.
+    </div>
+    <div style="background:var(--bg3);border-radius:8px;padding:12px;display:flex;align-items:center;gap:10px;">
+      <div style="flex:1;font-size:12px;color:var(--text2);word-break:break-all;" id="share-link-display">افتح التطبيق على GitHub Pages وانسخ الرابط من هنا</div>
+      <button class="btn btn-green" onclick="copyShareLink()" style="white-space:nowrap;">📋 نسخ الرابط</button>
+    </div>
+    <div style="font-size:11px;color:var(--text3);margin-top:8px;">
+      💡 تأكد إن الـ Repository على GitHub عام (Public) عشان الرابط يشتغل مع الكل
+    </div>
   </div>
 
   <!-- Danger Zone -->
@@ -639,13 +663,27 @@ async function loadInvoicesFromSheet() {
 
 function setSyncStatus(status) {
   syncStatus = status;
-  const dot = document.querySelector('.dot-green');
-  const txt = document.querySelector('.logo-text p');
+  const dot  = document.getElementById('sync-dot');
+  const txt  = document.getElementById('sync-text');
+  const live = document.getElementById('live-badge');
   if(!dot || !txt) return;
-  if(status==='loading') { dot.style.background='#e3b341'; txt.textContent='⏳ جاري المزامنة...'; }
-  else if(status==='ok')  { dot.style.background='#3fb950'; txt.textContent='✅ متزامن مع Google Sheets'; }
-  else if(status==='error'){ dot.style.background='#f85149'; txt.textContent='❌ غير متصل بـ Sheets'; }
-  else { dot.style.background='#8b949e'; txt.textContent='○ وضع محلي'; }
+  if(status==='loading') {
+    dot.style.background='#e3b341';
+    txt.textContent='⏳ جاري المزامنة...';
+    if(live) live.style.display='none';
+  } else if(status==='ok') {
+    dot.style.background='#3fb950';
+    txt.textContent='✅ متزامن - مشاركة مع الجميع';
+    if(live) live.style.display='inline';
+  } else if(status==='error') {
+    dot.style.background='#f85149';
+    txt.textContent='❌ غير متصل بـ Sheets';
+    if(live) live.style.display='none';
+  } else {
+    dot.style.background='#8b949e';
+    txt.textContent='○ أضف رابط Sheets من الإعدادات';
+    if(live) live.style.display='none';
+  }
 }
 
 function getSetting(key, def) { return settings[key] !== undefined ? settings[key] : def; }
@@ -669,6 +707,7 @@ async function init() {
     setSyncStatus('loading');
     await loadInvoicesFromSheet();
     document.getElementById('inv-count').textContent = invoices.length;
+    startAutoRefresh();
   } else {
     setSyncStatus('idle');
     document.getElementById('inv-count').textContent = '0';
@@ -726,6 +765,10 @@ function saveSheetUrl() {
   const url = document.getElementById('s-sheet-url').value.trim();
   setSetting('sheetUrl', url);
   showToast('✅ تم حفظ رابط Google Sheets');
+  if(url) {
+    refreshFromSheet();
+    startAutoRefresh();
+  }
 }
 
 async function testSheetConnection() {
@@ -755,6 +798,17 @@ function saveInvoiceSettings() {
 function saveWASettings() {
   setSetting('waFooter', document.getElementById('s-wa-footer').value.trim());
   showToast('✅ تم حفظ إعدادات الواتساب');
+}
+
+function copyShareLink() {
+  const url = window.location.href;
+  navigator.clipboard.writeText(url).then(function() {
+    document.getElementById('share-link-display').textContent = url;
+    showToast('✅ تم نسخ الرابط — شاركه مع فريقك!');
+  }).catch(function() {
+    document.getElementById('share-link-display').textContent = url;
+    showToast('📋 انسخ الرابط من المتصفح يدوياً');
+  });
 }
 
 function clearAllInvoices() {
@@ -1146,14 +1200,46 @@ function renderStats() {
 }
 
 // ===================== REFRESH =====================
-async function refreshFromSheet() {
+let autoRefreshTimer = null;
+let lastRefreshTime  = null;
+let refreshCountdown = 30;
+
+async function refreshFromSheet(silent=false) {
   const btn = document.getElementById('refresh-btn');
-  if(btn) btn.textContent = '⏳ جاري التحديث...';
+  if(!silent && btn) btn.textContent = '⏳ جاري التحديث...';
   const ok = await loadInvoicesFromSheet();
   document.getElementById('inv-count').textContent = invoices.length;
-  renderArchive();
-  if(btn) btn.textContent = '🔄 تحديث من Sheets';
-  if(!ok && !getSheetUrl()) showToast('⚠️ أضف رابط Sheets من الإعدادات', true);
+  // رفرش الصفحة الحالية
+  const activePage = document.querySelector('.page.active');
+  if(activePage) {
+    if(activePage.id==='page-archive') renderArchive();
+    if(activePage.id==='page-stats')   renderStats();
+  }
+  if(!silent && btn) btn.textContent = '🔄 تحديث من Sheets';
+  lastRefreshTime = new Date();
+  refreshCountdown = 30;
+  updateLastRefreshLabel();
+  if(!ok && !getSheetUrl() && !silent) showToast('⚠️ أضف رابط Sheets من الإعدادات', true);
+}
+
+function updateLastRefreshLabel() {
+  const el = document.getElementById('last-refresh-label');
+  if(!el) return;
+  if(!lastRefreshTime) { el.textContent = ''; return; }
+  el.textContent = 'آخر تحديث: منذ ' + refreshCountdown + ' ث';
+}
+
+function startAutoRefresh() {
+  if(autoRefreshTimer) clearInterval(autoRefreshTimer);
+  // Countdown ticker كل ثانية
+  setInterval(function() {
+    refreshCountdown = Math.max(0, refreshCountdown - 1);
+    updateLastRefreshLabel();
+  }, 1000);
+  // Auto refresh كل 30 ثانية
+  autoRefreshTimer = setInterval(function() {
+    if(getSheetUrl()) refreshFromSheet(true);
+  }, 30000);
 }
 
 async function refreshStats() {
