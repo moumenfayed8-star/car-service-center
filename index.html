@@ -339,8 +339,11 @@ body { font-family:'Cairo',sans-serif; background:var(--bg); color:var(--text); 
       <div class="stat-value" id="arch-last" style="font-size:16px;">-</div>
     </div>
   </div>
-  <div class="search-box">
-    <input type="text" id="search-input" placeholder="ابحث بالاسم أو رقم الهاتف أو نوع السيارة..." oninput="filterInvoices()">
+  <div style="display:flex;gap:10px;margin-bottom:16px;align-items:center;">
+    <div class="search-box" style="flex:1;margin-bottom:0;">
+      <input type="text" id="search-input" placeholder="ابحث بالاسم أو رقم الهاتف أو نوع السيارة..." oninput="filterInvoices()">
+    </div>
+    <button class="btn btn-outline" onclick="refreshFromSheet()" id="refresh-btn" title="تحديث من Google Sheets">🔄 تحديث من Sheets</button>
   </div>
   <div id="invoices-list"></div>
 </div>
@@ -581,30 +584,95 @@ const DEFAULT_PRICES = [
 ];
 
 // ===================== STATE =====================
-let invoices   = JSON.parse(localStorage.getItem('invoices')   || '[]');
+let invoices   = [];          // دايماً من Sheets
 let priceList  = JSON.parse(localStorage.getItem('priceList')  || 'null') || JSON.parse(JSON.stringify(DEFAULT_PRICES));
 let items      = [];
 let invoiceCounter = parseInt(localStorage.getItem('invCounter') || '1000');
 let settings   = JSON.parse(localStorage.getItem('appSettings') || '{}');
 let currentTheme = settings.theme || 'dark';
+let syncStatus = 'idle'; // idle | loading | error
+
+// ===================== SHEETS API =====================
+function getSheetUrl() { return getSetting('sheetUrl',''); }
+
+async function sheetGet(params) {
+  const url = getSheetUrl();
+  if(!url) return null;
+  try {
+    const qs  = new URLSearchParams(params).toString();
+    const res = await fetch(url + '?' + qs);
+    const data = await res.json();
+    return data;
+  } catch(e) {
+    console.error('Sheet error:', e);
+    return null;
+  }
+}
+
+async function loadInvoicesFromSheet() {
+  const url = getSheetUrl();
+  if(!url) return false;
+  setSyncStatus('loading');
+  const res = await sheetGet({ action:'getInvoices' });
+  if(res && res.success) {
+    invoices = res.invoices.map(function(inv) {
+      return Object.assign(inv, {
+        date: inv.dateISO || inv.date,
+        total: Number(inv.total)||0,
+        parts: Number(inv.parts)||0,
+        labor: Number(inv.labor)||0,
+        disc:  Number(inv.disc)||0,
+        vat:   Number(inv.vat)||0
+      });
+    });
+    // أحدث العداد بناءً على آخر فاتورة
+    if(invoices.length > 0) {
+      const maxId = Math.max.apply(null, invoices.map(function(v){return Number(v.id)||0;}));
+      if(maxId >= invoiceCounter) { invoiceCounter = maxId; localStorage.setItem('invCounter', invoiceCounter); }
+    }
+    setSyncStatus('ok');
+    return true;
+  }
+  setSyncStatus('error');
+  return false;
+}
+
+function setSyncStatus(status) {
+  syncStatus = status;
+  const dot = document.querySelector('.dot-green');
+  const txt = document.querySelector('.logo-text p');
+  if(!dot || !txt) return;
+  if(status==='loading') { dot.style.background='#e3b341'; txt.textContent='⏳ جاري المزامنة...'; }
+  else if(status==='ok')  { dot.style.background='#3fb950'; txt.textContent='✅ متزامن مع Google Sheets'; }
+  else if(status==='error'){ dot.style.background='#f85149'; txt.textContent='❌ غير متصل بـ Sheets'; }
+  else { dot.style.background='#8b949e'; txt.textContent='○ وضع محلي'; }
+}
 
 function getSetting(key, def) { return settings[key] !== undefined ? settings[key] : def; }
 function setSetting(key, val) { settings[key] = val; localStorage.setItem('appSettings', JSON.stringify(settings)); }
 
 // ===================== INIT =====================
-function init() {
+async function init() {
   applyTheme(currentTheme);
   const now = new Date();
   document.getElementById('header-date').textContent =
     now.toLocaleDateString('ar-EG', {weekday:'long',year:'numeric',month:'long',day:'numeric'});
   const centerName = getSetting('centerName', 'مركز الفايد لصيانة السيارات');
   document.getElementById('center-name-display').textContent = centerName;
-  document.getElementById('inv-count').textContent = invoices.length;
   renderQuickTags();
   renderPrices();
   renderItems();
   calcTotal();
   loadSettingsPage();
+  // تحميل الفواتير من Sheets
+  if(getSheetUrl()) {
+    setSyncStatus('loading');
+    await loadInvoicesFromSheet();
+    document.getElementById('inv-count').textContent = invoices.length;
+  } else {
+    setSyncStatus('idle');
+    document.getElementById('inv-count').textContent = '0';
+  }
 }
 
 // ===================== THEME =====================
@@ -628,8 +696,8 @@ function showPage(id, btn) {
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('page-' + id).classList.add('active');
   if(btn) btn.classList.add('active');
-  if(id==='archive')  renderArchive();
-  if(id==='stats')    renderStats();
+  if(id==='archive')  { refreshFromSheet(); }
+  if(id==='stats')    { refreshStats(); }
   if(id==='settings') loadSettingsPage();
 }
 
@@ -692,7 +760,6 @@ function saveWASettings() {
 function clearAllInvoices() {
   if(!confirm('⚠️ سيتم حذف جميع الفواتير المحلية نهائياً. هل أنت متأكد؟')) return;
   invoices = [];
-  localStorage.removeItem('invoices');
   localStorage.removeItem('invCounter');
   invoiceCounter = 1000;
   document.getElementById('inv-count').textContent = '0';
@@ -836,10 +903,7 @@ async function saveInvoice() {
     parts, labor, disc, vat, total, notes
   };
 
-  invoices.unshift(invoice);
-  localStorage.setItem('invoices', JSON.stringify(invoices));
-  document.getElementById('inv-count').textContent = invoices.length;
-
+  // invoices will be added after sheets confirm
   const btn    = document.getElementById('save-btn-text');
   const spin   = document.getElementById('save-spinner');
   const status = document.getElementById('save-status');
@@ -856,15 +920,22 @@ async function saveInvoice() {
   }
 
   try {
-    const params = new URLSearchParams({ action:'addInvoice', data: JSON.stringify(invoice) });
-    new Image().src = SHEET_URL + '?' + params.toString();
-    await new Promise(r => setTimeout(r, 2000));
+    const res = await sheetGet({ action:'addInvoice', data: JSON.stringify(invoice) });
     btn.style.display = 'inline'; spin.style.display = 'none';
-    status.innerHTML = '<div class="alert alert-green">✅ تم الإرسال لـ Google Sheets بنجاح!</div>';
-    showToast('✅ تم تصدير الفاتورة');
+    if(res && res.success) {
+      invoices.unshift(invoice);
+      document.getElementById('inv-count').textContent = invoices.length;
+      setSyncStatus('ok');
+      status.innerHTML = '<div class="alert alert-green">✅ تم الحفظ في Google Sheets!</div>';
+      showToast('✅ تم تصدير الفاتورة');
+    } else {
+      status.innerHTML = '<div class="alert alert-red">❌ خطأ في الحفظ</div>';
+      setSyncStatus('error');
+    }
   } catch(e) {
     btn.style.display = 'inline'; spin.style.display = 'none';
     status.innerHTML = '<div class="alert alert-red">❌ خطأ: ' + e.message + '</div>';
+    setSyncStatus('error');
   }
 }
 
@@ -928,13 +999,26 @@ function viewInvoice(id) {
     (inv.notes ? `\nملاحظات: ${inv.notes}` : ''));
 }
 
-function deleteInvoice(id) {
-  if(!confirm('حذف هذه الفاتورة؟')) return;
-  invoices = invoices.filter(x=>x.id!==id);
-  localStorage.setItem('invoices', JSON.stringify(invoices));
+async function deleteInvoice(id) {
+  if(!confirm('حذف هذه الفاتورة من التطبيق وGoogle Sheets؟')) return;
+  const url = getSheetUrl();
+  if(url) {
+    setSyncStatus('loading');
+    const res = await sheetGet({ action:'deleteInvoice', id: id });
+    if(res && res.success) {
+      invoices = invoices.filter(x=>String(x.id)!==String(id));
+      setSyncStatus('ok');
+      showToast('🗑 تم الحذف من Sheets');
+    } else {
+      setSyncStatus('error');
+      showToast('❌ فشل الحذف من Sheets', true);
+    }
+  } else {
+    invoices = invoices.filter(x=>String(x.id)!==String(id));
+    showToast('🗑 تم حذف الفاتورة محلياً');
+  }
   document.getElementById('inv-count').textContent = invoices.length;
   renderArchive();
-  showToast('🗑 تم حذف الفاتورة');
 }
 
 function sendWA(phone, id) {
@@ -1059,6 +1143,22 @@ function renderStats() {
         <div style="flex:1;font-size:13px;">${it[0]}</div>
         <div class="badge badge-blue">× ${it[1]}</div>
       </div>`).join('');
+}
+
+// ===================== REFRESH =====================
+async function refreshFromSheet() {
+  const btn = document.getElementById('refresh-btn');
+  if(btn) btn.textContent = '⏳ جاري التحديث...';
+  const ok = await loadInvoicesFromSheet();
+  document.getElementById('inv-count').textContent = invoices.length;
+  renderArchive();
+  if(btn) btn.textContent = '🔄 تحديث من Sheets';
+  if(!ok && !getSheetUrl()) showToast('⚠️ أضف رابط Sheets من الإعدادات', true);
+}
+
+async function refreshStats() {
+  await loadInvoicesFromSheet();
+  renderStats();
 }
 
 // ===================== TOAST =====================
